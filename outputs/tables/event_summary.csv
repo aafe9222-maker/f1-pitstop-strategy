@@ -1,0 +1,49 @@
+season,round,event,n_laps,n_kept,rain_race,median_stops_per_driver,n_undercut,n_undercut_success
+2024,1,Bahrain Grand Prix,1129,992,False,2.0,7.0,4.0
+2024,2,Saudi Arabian Grand Prix,902,783,False,1.0,0.0,0.0
+2024,3,Australian Grand Prix,998,855,False,2.0,3.0,2.0
+2024,4,Japanese Grand Prix,908,755,False,3.0,3.0,2.0
+2024,5,Chinese Grand Prix,1033,738,False,2.0,1.0,1.0
+2024,6,Miami Grand Prix,1112,902,False,1.0,0.0,0.0
+2024,7,Emilia Romagna Grand Prix,1239,1153,False,1.0,2.0,2.0
+2024,8,Monaco Grand Prix,1237,1152,False,1.0,1.0,0.0
+2024,9,Canadian Grand Prix,1272,0,True,2.0,0.0,0.0
+2024,10,Spanish Grand Prix,1310,1193,False,2.0,3.0,2.0
+2024,11,Austrian Grand Prix,1407,1236,False,2.0,5.0,0.0
+2024,12,British Grand Prix,962,0,True,2.0,0.0,0.0
+2024,13,Hungarian Grand Prix,1356,1232,False,2.0,1.0,1.0
+2024,14,Belgian Grand Prix,842,725,False,2.0,9.0,4.0
+2024,15,Dutch Grand Prix,1426,1350,False,1.0,0.0,0.0
+2024,16,Italian Grand Prix,1009,915,False,1.5,4.0,2.0
+2024,17,Azerbaijan Grand Prix,975,860,False,1.0,2.0,0.0
+2024,18,Singapore Grand Prix,1179,1097,False,1.0,3.0,1.0
+2024,19,United States Grand Prix,1059,853,False,1.0,1.0,1.0
+2024,20,Mexico City Grand Prix,1216,1027,False,1.0,0.0,0.0
+2024,21,São Paulo Grand Prix,1137,0,True,2.0,0.0,0.0
+2024,22,Las Vegas Grand Prix,940,819,False,2.0,7.0,4.0
+2024,23,Qatar Grand Prix,944,656,False,3.0,0.0,0.0
+2024,24,Abu Dhabi Grand Prix,1037,870,False,1.0,2.0,1.0
+2025,1,Australian Grand Prix,928,0,True,5.0,0.0,0.0
+2025,2,Chinese Grand Prix,1066,953,False,1.0,6.0,3.0
+2025,3,Japanese Grand Prix,1059,989,False,1.0,5.0,1.0
+2025,4,Bahrain Grand Prix,1129,911,False,2.0,7.0,6.0
+2025,5,Saudi Arabian Grand Prix,899,780,False,1.0,1.0,0.0
+2025,6,Miami Grand Prix,559,440,False,1.0,0.0,0.0
+2025,7,Emilia Romagna Grand Prix,1207,931,False,2.0,3.0,2.0
+2025,8,Monaco Grand Prix,1425,1193,False,2.0,2.0,0.0
+2025,9,Spanish Grand Prix,1204,964,False,3.0,1.0,1.0
+2025,10,Canadian Grand Prix,1349,1153,False,4.0,0.0,0.0
+2025,11,Austrian Grand Prix,1128,963,False,2.0,2.0,0.0
+2025,12,British Grand Prix,827,0,True,2.0,0.0,0.0
+2025,13,Belgian Grand Prix,879,0,True,1.0,5.0,4.0
+2025,14,Hungarian Grand Prix,1369,1275,False,1.0,1.0,0.0
+2025,15,Dutch Grand Prix,1365,949,False,2.0,0.0,0.0
+2025,16,Italian Grand Prix,976,878,False,1.0,0.0,0.0
+2025,17,Azerbaijan Grand Prix,968,765,False,1.0,2.0,1.0
+2025,18,Singapore Grand Prix,1229,1104,False,1.0,0.0,0.0
+2025,19,United States Grand Prix,1067,903,False,1.0,0.0,0.0
+2025,20,Mexico City Grand Prix,1266,1117,False,1.0,2.0,0.0
+2025,21,São Paulo Grand Prix,1252,1032,False,2.0,3.0,2.0
+2025,22,Las Vegas Grand Prix,888,755,False,1.0,2.0,1.0
+2025,23,Qatar Grand Prix,1070,887,False,2.0,1.0,0.0
+2025,24,Abu Dhabi Grand Prix,1156,1046,False,1.0,0.0,0.0

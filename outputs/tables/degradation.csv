@@ -1,0 +1,114 @@
+season,round,event,compound,slope_s_per_lap,ci_low,ci_high,n_laps,n_stints,method
+2024,1,Bahrain Grand Prix,HARD,0.03863116431108984,0.029772035850492082,0.04625828442334278,721,37,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,1,Bahrain Grand Prix,SOFT,0.06300146943200359,0.04371514009297072,0.08576359134499513,271,25,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,2,Saudi Arabian Grand Prix,HARD,-0.06443052892364122,-0.07398907948830184,-0.05307249375066266,543,15,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,2,Saudi Arabian Grand Prix,MEDIUM,-0.06788635806125509,-0.08720716959635406,-0.05225428385781575,181,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,2,Saudi Arabian Grand Prix,SOFT,0.014101801801801718,-0.0856465517241382,0.05122591164323604,55,6,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,3,Australian Grand Prix,HARD,0.0006024810844630417,-0.00930330184285533,0.011296385142002782,695,36,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,3,Australian Grand Prix,MEDIUM,0.015094141782539315,-0.023164273070927385,0.034750988667006516,142,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,3,Australian Grand Prix,SOFT,-0.12939999999999968,,,5,1,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,4,Japanese Grand Prix,HARD,0.020241532518635065,0.0034414685593418515,0.04274098277895281,477,27,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,4,Japanese Grand Prix,MEDIUM,0.02154131699232093,-0.0031431508119945883,0.064309950043081,225,17,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,4,Japanese Grand Prix,SOFT,0.091991162174105,0.005843137254901439,0.14960360360360336,42,4,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,5,Chinese Grand Prix,HARD,0.03491025413038969,0.023514318245980444,0.04789221240874283,405,24,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,5,Chinese Grand Prix,MEDIUM,0.0577682596934176,0.036200314878842836,0.10392009066514395,272,25,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,5,Chinese Grand Prix,SOFT,0.1169260335917312,0.007335341658058937,0.15486460890643716,54,6,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,6,Miami Grand Prix,HARD,-0.02564015389684397,-0.032694252594112384,-0.018160981884380017,395,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,6,Miami Grand Prix,MEDIUM,-0.028807000542814327,-0.03936833141276483,-0.014691434864182971,468,24,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,6,Miami Grand Prix,SOFT,-0.03252278490453455,,,32,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,7,Emilia Romagna Grand Prix,HARD,0.013845935240980774,0.004719669494857872,0.024402522005431134,677,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,7,Emilia Romagna Grand Prix,MEDIUM,0.03229828321235169,0.023705871359173097,0.04369100183925035,460,23,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,7,Emilia Romagna Grand Prix,SOFT,-0.20863636363636456,,,11,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,8,Monaco Grand Prix,HARD,-0.053447495994334855,-0.058909490505114945,-0.044233672287419784,737,12,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,8,Monaco Grand Prix,MEDIUM,-0.06845368179224465,-0.08594186145316361,-0.05586589077125968,380,8,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,8,Monaco Grand Prix,SOFT,0.036857776227956766,,,31,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,10,Spanish Grand Prix,HARD,0.021504299630396278,0.005962911994340631,0.03785829675644765,345,13,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,10,Spanish Grand Prix,MEDIUM,0.025402996997241804,0.013740894117953203,0.038008164407347556,396,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,10,Spanish Grand Prix,SOFT,0.034324979261635,0.01656824733575817,0.05307552435879096,452,30,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,11,Austrian Grand Prix,HARD,0.03242868736110928,0.023702291653537433,0.04099571768312927,654,27,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,11,Austrian Grand Prix,MEDIUM,0.05729901742039675,0.049524006222823595,0.06722107715181926,576,34,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,11,Austrian Grand Prix,SOFT,-0.5992999999999995,,,5,1,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,13,Hungarian Grand Prix,HARD,0.03590085894780757,0.024517367915774625,0.04842043193240221,805,30,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,13,Hungarian Grand Prix,MEDIUM,0.019338497739606417,-0.0015929565372653162,0.047423789050940135,385,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,13,Hungarian Grand Prix,SOFT,-0.13175766871165676,-0.1548146853146856,0.20539999999999878,22,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,14,Belgian Grand Prix,HARD,-0.04094176926463648,-0.0526672716278229,-0.022302476685436768,467,26,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,14,Belgian Grand Prix,MEDIUM,0.014573562178397297,-0.007633119868606992,0.051664554009518526,249,25,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,14,Belgian Grand Prix,SOFT,-0.06917142857142836,,,6,1,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,15,Dutch Grand Prix,HARD,0.0009855726273578546,-0.004323878948066344,0.006847091584796345,777,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,15,Dutch Grand Prix,MEDIUM,0.002398778833107195,-0.007197196252511952,0.012361813366547124,470,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,15,Dutch Grand Prix,SOFT,0.01898459089211649,-0.00015099484029065948,0.03661889949587034,103,6,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,16,Italian Grand Prix,HARD,-0.012672741107432222,-0.02343157408050261,-7.114767490317446e-05,673,29,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,16,Italian Grand Prix,MEDIUM,-0.02950244631286886,-0.05971558509308012,-0.003512865575252759,234,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,17,Azerbaijan Grand Prix,HARD,-0.0425840032126831,-0.05174386040055173,-0.030578251630876012,676,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,17,Azerbaijan Grand Prix,MEDIUM,-0.04533112257430613,-0.08289454210048021,-0.012507941352803293,184,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,18,Singapore Grand Prix,HARD,0.012982965141670447,0.005891112129124282,0.02235750912974882,502,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,18,Singapore Grand Prix,MEDIUM,0.02132587346050713,0.005688230341127085,0.03649026453165878,504,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,18,Singapore Grand Prix,SOFT,-0.016603496019383938,-0.06328028023932346,0.055070786257781716,87,6,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,19,United States Grand Prix,HARD,-0.03547500012220003,-0.054442458381661146,-0.015046184596965467,497,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,19,United States Grand Prix,MEDIUM,-0.030258173424457146,-0.044764633990052094,-0.016553452614021285,352,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,20,Mexico City Grand Prix,HARD,-0.017176993290906394,-0.022984089766115788,-0.01086224862471385,621,17,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,20,Mexico City Grand Prix,MEDIUM,0.03096148352005432,0.013230178043741653,0.052352182860194135,401,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,22,Las Vegas Grand Prix,HARD,-0.02297305862789616,-0.0454259878715893,-0.0013727660949424323,630,35,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,22,Las Vegas Grand Prix,MEDIUM,0.08690114739629294,0.03769984956610494,0.1344190573274634,181,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,23,Qatar Grand Prix,HARD,-0.07618156057460487,-0.09885017018063454,-0.034780535325568185,172,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,23,Qatar Grand Prix,MEDIUM,-0.08736301866871808,-0.09357134146288565,-0.08142823238304463,440,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,23,Qatar Grand Prix,SOFT,0.10999087379963254,0.03738151658767826,0.3162000000000005,38,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,24,Abu Dhabi Grand Prix,HARD,-0.0029347266668229227,-0.010511834526617915,0.005813826341950823,611,23,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,24,Abu Dhabi Grand Prix,MEDIUM,0.020663154661172425,0.007521649919443196,0.046404651953093706,231,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2024,24,Abu Dhabi Grand Prix,SOFT,0.10936723035770958,,,22,1,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,2,Chinese Grand Prix,HARD,-0.03798174882456668,-0.04809840371248708,-0.02382631018692634,738,24,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,2,Chinese Grand Prix,MEDIUM,0.009655544693678268,-0.01300099966580354,0.05543962492857045,214,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,3,Japanese Grand Prix,HARD,-0.04622626765271424,-0.053917858010219574,-0.03926924255957461,516,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,3,Japanese Grand Prix,MEDIUM,-0.02690145376605276,-0.03386988907681113,-0.01976216169738332,415,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,3,Japanese Grand Prix,SOFT,-0.008817777777777817,-0.10936190476190473,0.019879824561403376,58,4,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,4,Bahrain Grand Prix,HARD,0.06341387529169591,0.04954977679828522,0.08285595140767932,248,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,4,Bahrain Grand Prix,MEDIUM,0.04478566365438637,0.03246014793844526,0.058185870768997804,434,26,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,4,Bahrain Grand Prix,SOFT,0.07185577609779638,0.04961602595879617,0.10250695264071998,220,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,5,Saudi Arabian Grand Prix,HARD,-0.026245983914005816,-0.04061614661571645,-0.01560888746459551,552,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,5,Saudi Arabian Grand Prix,MEDIUM,0.017196464628318905,-0.008206450649263912,0.04919493558638916,228,15,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,6,Miami Grand Prix,HARD,-0.01484534882580507,-0.025717753540380556,-0.0005735743044320692,282,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,6,Miami Grand Prix,MEDIUM,0.01302379754587811,-0.002928939063874807,0.02573192477340258,125,8,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,7,Emilia Romagna Grand Prix,HARD,0.005227162208652184,-0.006612621115694875,0.016794285654557282,624,34,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,7,Emilia Romagna Grand Prix,MEDIUM,-0.01722038682025902,-0.03590977898469442,0.008501159556395566,307,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,8,Monaco Grand Prix,HARD,-0.01944394159209776,-0.04186474349939836,0.0030343946805012813,728,25,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,8,Monaco Grand Prix,MEDIUM,-0.028730238563443214,-0.0896800890462049,-0.005499187923972897,409,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,8,Monaco Grand Prix,SOFT,-0.011807558599638238,-0.2636857142857139,0.7763571428571423,42,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,9,Spanish Grand Prix,HARD,0.2637999999999991,,,5,1,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,9,Spanish Grand Prix,MEDIUM,0.011517860385739513,-0.0027447924172749154,0.029704011049477435,452,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,9,Spanish Grand Prix,SOFT,0.0489868616252115,0.030805970403989833,0.07026972441188373,492,46,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,10,Canadian Grand Prix,HARD,-0.02046425602736181,-0.02699333788809017,-0.01336689771211066,904,29,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,10,Canadian Grand Prix,MEDIUM,0.05271014923799776,0.029001258217812888,0.07030676569803761,249,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,11,Austrian Grand Prix,HARD,0.020852636815990568,0.007358893663289617,0.03361121307265552,402,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,11,Austrian Grand Prix,MEDIUM,0.031151842781636203,0.017401938887775345,0.04594565017215905,511,25,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,11,Austrian Grand Prix,SOFT,0.033499409681228026,-0.022022857142857382,0.12684548104956303,50,6,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,14,Hungarian Grand Prix,HARD,-0.0009619502966503349,-0.012405374712866842,0.011864006553919573,718,24,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,14,Hungarian Grand Prix,MEDIUM,-0.0025943471908290447,-0.017037178216855922,0.013265333457260116,515,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,14,Hungarian Grand Prix,SOFT,0.02478347107437994,-0.10047552447552459,0.10448079658605933,40,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,15,Dutch Grand Prix,HARD,-0.003226189426470782,-0.013757958522316715,0.01457182286303904,447,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,15,Dutch Grand Prix,MEDIUM,0.001106197712139387,-0.008365690686759497,0.011158453644009664,322,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,15,Dutch Grand Prix,SOFT,0.023923874422541274,0.0035237300571204846,0.04675465281195258,176,15,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,16,Italian Grand Prix,HARD,-0.04790990843578013,-0.05614932755381598,-0.040482679743718525,464,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,16,Italian Grand Prix,MEDIUM,-0.04602771351686672,-0.054818196152626196,-0.03852302737136621,388,15,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,16,Italian Grand Prix,SOFT,-0.1091428571428578,-0.19678571428571498,-0.005085714285714207,20,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,17,Azerbaijan Grand Prix,HARD,-0.0551062921937872,-0.06279910148627982,-0.04542032156838582,496,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,17,Azerbaijan Grand Prix,MEDIUM,-0.05229992186404937,-0.0662590875149345,-0.026349725667881192,269,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,18,Singapore Grand Prix,HARD,0.020185841921208977,0.004691754374286166,0.03688589847482792,464,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,18,Singapore Grand Prix,MEDIUM,-0.030027924447618034,-0.06679651071169518,-0.009346545771845401,452,17,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,18,Singapore Grand Prix,SOFT,-0.027632206687239137,-0.08181465871194277,0.019597873836799878,188,12,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,19,United States Grand Prix,HARD,-0.01893271946414909,,,39,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,19,United States Grand Prix,MEDIUM,-0.007834624668648664,-0.015074360439739538,-0.0005852336639843359,454,18,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,19,United States Grand Prix,SOFT,-0.00810126867632633,-0.024470365280054307,0.010463460618632832,402,19,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,20,Mexico City Grand Prix,HARD,-0.014326166321442861,,,81,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,20,Mexico City Grand Prix,MEDIUM,0.0053293145026034995,-0.0027079890371497503,0.014338640778193969,418,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,20,Mexico City Grand Prix,SOFT,0.031023031378137653,0.02140237546053784,0.042006101569600586,616,27,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,21,São Paulo Grand Prix,HARD,0.06062329317269072,0.05595913043478249,0.3758999999999986,44,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,21,São Paulo Grand Prix,MEDIUM,0.030212283458262858,0.024325235187580004,0.039483258693826365,808,34,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,21,São Paulo Grand Prix,SOFT,0.06192888847789895,0.05175502380720896,0.10639591996291714,177,13,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,22,Las Vegas Grand Prix,HARD,-0.04267544338386391,-0.056894541924678056,-0.024731009010752744,519,20,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,22,Las Vegas Grand Prix,MEDIUM,-0.043464298599323235,-0.05805719132113602,-0.03043860384274362,236,14,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,23,Qatar Grand Prix,HARD,-0.05044482831075295,-0.07150665364780996,-0.026005535084766284,290,16,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,23,Qatar Grand Prix,MEDIUM,-0.04290618593585637,-0.05358444883809908,-0.031609374979626945,547,36,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,23,Qatar Grand Prix,SOFT,-0.009627777777777388,-0.29089999999999777,-0.00584565217391267,34,3,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,24,Abu Dhabi Grand Prix,HARD,-0.009842682729609867,-0.017902544216758038,0.00040689862520212753,657,21,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,24,Abu Dhabi Grand Prix,MEDIUM,0.04022774820833264,0.026858410447624766,0.05312765417037972,374,23,no_fuel_ctrl+within_stint_ols+bootstrap_stint
+2025,24,Abu Dhabi Grand Prix,SOFT,-0.12268876080691529,,,11,2,no_fuel_ctrl+within_stint_ols+bootstrap_stint

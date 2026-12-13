@@ -1,0 +1,7 @@
+# 第一次裝好、跑通後，執行 pip freeze > requirements-lock.txt 把確切版本固定下來（W14 前必做）
+fastf1>=3.4,<4
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+pyyaml>=6.0
+requests>=2.31

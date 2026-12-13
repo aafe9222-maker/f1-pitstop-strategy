@@ -1,0 +1,57 @@
+# 分析設定（共同擁有：改之前先告知對方，並在 commit 訊息寫原因）
+
+seed: 42
+
+# 資料來源：openf1（免費，非直播時段可用）或 fastf1（需 F1TV 付費訂閱）
+# 2026-11-28 實測後暫定 openf1；最終決定見 team/TASKS.md「待決定」第 1 項
+source: openf1
+
+# 要分析的賽季。進階要求：至少兩個賽季。
+# 2026 年起技術規則大改，不要和舊賽季混在同一個模型裡比較。
+seasons: [2024, 2025]
+
+# 每個賽季要抓哪些分站：all 或分站序號清單，例如 [1, 2, 5]
+rounds: all
+
+# 只分析正賽（Race）
+session: R
+
+# --quick 模式只抓這一站，給 B 開發和現場示範用
+quick:
+  season: 2024
+  round: 1
+
+openf1:
+  throttle_seconds: 2.5   # 每個請求之間暫停（OpenF1 免費版有頻率上限，A 需查官方文件確認）
+  max_retries: 4
+  retry_wait_seconds: 15
+
+undercut:
+  max_gap_s: 3.0          # 攻擊者進站前一圈，落後前車不超過幾秒才算「嘗試」
+  max_response_laps: 3    # 前車要在攻擊者進站後幾圈內也進站
+  gain_threshold_s: 1.0   # 替代判準：差距縮小超過幾秒算成功（穩健性檢查用）
+  # 慢進站（2026-12-12 決定）：任一方進站時間比該站中位數多超過幾秒就不算 undercut 嘗試；null = 不排除（敏感度分析）
+  slow_pit_extra_s: 5
+  # 只算兩人都用乾地胎的進站（2026-12-12 AI 提議、待兩人確認）：換雨胎是天氣決定的，不是 undercut；false = 敏感度分析
+  dry_only: true
+
+fetch:   # fastf1 用
+  throttle_seconds: 3     # 每站之間暫停秒數（節流）
+  max_retries: 3          # 失敗重試次數（重試）
+  retry_wait_seconds: 10
+
+clean:
+  # 慢圈門檻：比該車手在該站「保留圈中位數」慢超過這個比例就排除
+  slow_lap_ratio: 1.07
+  # 賽道狀態：只保留狀態碼完全是綠旗 "1" 的圈。是否也保留黃旗 "2" 是待決定事項（見 TASKS.md）
+  allowed_track_status: ["1"]
+  exclude_first_lap: true
+  # 雨戰判定（2026-12-12 決定）：wet_tyres = 有車手換上雨胎才算；any_rainfall = 整場有任何降雨紀錄（舊規則，刪掉 11 站，留作敏感度分析）；none = 不排除
+  rain_rule: wet_tyres
+
+degradation:
+  min_laps_per_stint: 5   # stint 太短不估斜率
+  bootstrap_n: 1000
+  ci_level: 0.95
+  # 燃油修正（秒/圈）：null = 不修正。填數值前 B 必須找到出處並寫進 docs/05，且做敏感度分析
+  fuel_correction_s_per_lap: null

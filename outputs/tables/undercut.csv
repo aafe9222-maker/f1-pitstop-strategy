@@ -1,0 +1,98 @@
+season,round,event,attacker,defender,attacker_pit_lap,defender_pit_lap,gap_before_s,gap_after_s,gap_change_s,success,success_gain
+2024,1,Bahrain Grand Prix,HAM,PIA,33,34,2.129,-3.444,-5.573,True,True
+2024,1,Bahrain Grand Prix,LEC,PER,11,12,1.285,0.933,-0.352,False,False
+2024,1,Bahrain Grand Prix,NOR,LEC,33,34,2.764,0.98,-1.784,False,True
+2024,1,Bahrain Grand Prix,OCO,RIC,10,13,0.565,-4.707,-5.272,True,True
+2024,1,Bahrain Grand Prix,RIC,ALB,35,36,1.74,-1.143,-2.883,True,True
+2024,1,Bahrain Grand Prix,TSU,ALO,14,15,2.454,2.281,-0.173,False,False
+2024,1,Bahrain Grand Prix,ZHO,MAG,9,11,0.811,-3.181,-3.992,True,True
+2024,3,Australian Grand Prix,ALB,MAG,6,7,0.484,-1.471,-1.955,True,True
+2024,3,Australian Grand Prix,HAM,TSU,7,9,0.48,-2.221,-2.701,True,True
+2024,3,Australian Grand Prix,TSU,STR,36,37,2.613,2.23,-0.383,False,False
+2024,4,Japanese Grand Prix,BOT,TSU,6,7,0.728,-1.722,-2.45,True,True
+2024,4,Japanese Grand Prix,HUL,ZHO,5,7,0.752,-6.952,-7.704,True,True
+2024,4,Japanese Grand Prix,PIA,ALO,12,13,1.434,2.821,1.387,False,False
+2024,5,Chinese Grand Prix,HUL,BOT,8,9,0.365,-1.466,-1.831,True,True
+2024,7,Emilia Romagna Grand Prix,GAS,ALB,8,9,0.747,-88.756,-89.503,True,True
+2024,7,Emilia Romagna Grand Prix,TSU,HUL,12,13,0.734,-1.654,-2.388,True,True
+2024,8,Monaco Grand Prix,HAM,VER,51,52,1.422,2.145,0.723,False,False
+2024,10,Spanish Grand Prix,HUL,OCO,12,13,2.588,4.185,1.597,False,False
+2024,10,Spanish Grand Prix,SAI,HAM,15,16,0.902,-0.318,-1.22,True,True
+2024,10,Spanish Grand Prix,ZHO,MAG,9,10,1.339,-2.982,-4.321,True,True
+2024,11,Austrian Grand Prix,BOT,STR,19,20,1.845,1.071,-0.774,False,False
+2024,11,Austrian Grand Prix,BOT,STR,42,43,2.297,3.851,1.554,False,False
+2024,11,Austrian Grand Prix,HAM,SAI,21,22,2.183,1.583,-0.6,False,False
+2024,11,Austrian Grand Prix,RIC,MAG,37,38,1.957,0.978,-0.979,False,False
+2024,11,Austrian Grand Prix,STR,TSU,20,21,2.779,1.051,-1.728,False,True
+2024,13,Hungarian Grand Prix,NOR,PIA,45,47,2.078,-3.405,-5.483,True,True
+2024,14,Belgian Grand Prix,BOT,OCO,11,12,2.061,-0.491,-2.552,True,True
+2024,14,Belgian Grand Prix,GAS,OCO,9,12,1.336,-0.877,-2.213,True,True
+2024,14,Belgian Grand Prix,LEC,HAM,25,26,2.398,2.58,0.182,False,False
+2024,14,Belgian Grand Prix,OCO,ALO,12,13,2.705,2.185,-0.52,False,False
+2024,14,Belgian Grand Prix,PER,LEC,11,12,2.358,2.901,0.543,False,False
+2024,14,Belgian Grand Prix,RIC,BOT,8,11,0.655,-2.856,-3.511,True,True
+2024,14,Belgian Grand Prix,RIC,ALB,21,23,0.644,-0.878,-1.522,True,True
+2024,14,Belgian Grand Prix,RUS,PIA,10,11,1.326,0.725,-0.601,False,False
+2024,14,Belgian Grand Prix,TSU,MAG,15,17,2.257,2.457,0.2,False,False
+2024,16,Italian Grand Prix,BOT,STR,33,36,1.473,5.903,4.43,False,False
+2024,16,Italian Grand Prix,GAS,BOT,30,33,1.173,-5.534,-6.707,True,True
+2024,16,Italian Grand Prix,NOR,LEC,14,15,0.799,-2.271,-3.07,True,True
+2024,16,Italian Grand Prix,RUS,PER,33,35,0.627,0.46,-0.167,False,False
+2024,17,Azerbaijan Grand Prix,COL,ALO,10,11,1.398,1.834,0.436,False,False
+2024,17,Azerbaijan Grand Prix,PER,PIA,13,15,2.082,0.606,-1.476,False,True
+2024,18,Singapore Grand Prix,BOT,ZHO,33,34,2.452,0.484,-1.968,False,True
+2024,18,Singapore Grand Prix,RIC,ALB,10,11,2.171,4.315,2.144,False,False
+2024,18,Singapore Grand Prix,RIC,MAG,46,49,1.917,-77.433,-79.35,True,True
+2024,19,United States Grand Prix,MAG,GAS,17,18,2.473,-3.911,-6.384,True,True
+2024,22,Las Vegas Grand Prix,COL,BOT,16,17,0.694,-4.958,-5.652,True,True
+2024,22,Las Vegas Grand Prix,COL,STR,26,28,1.864,-7.449,-9.313,True,True
+2024,22,Las Vegas Grand Prix,HUL,PER,14,17,0.431,-9.708,-10.139,True,True
+2024,22,Las Vegas Grand Prix,LEC,VER,9,11,0.906,2.191,1.285,False,False
+2024,22,Las Vegas Grand Prix,OCO,HUL,11,14,1.108,10.517,9.409,False,False
+2024,22,Las Vegas Grand Prix,TSU,HAM,10,13,0.829,2.865,2.036,False,False
+2024,22,Las Vegas Grand Prix,ZHO,OCO,11,12,0.703,-10.527,-11.23,True,True
+2024,24,Abu Dhabi Grand Prix,MAG,STR,29,32,1.817,31.45,29.633,False,False
+2024,24,Abu Dhabi Grand Prix,STR,MAG,11,12,1.594,-1.394,-2.988,True,True
+2025,2,Chinese Grand Prix,ANT,VER,12,13,1.803,5.812,4.009,False,False
+2025,2,Chinese Grand Prix,HAM,RUS,13,14,2.428,3.759,1.331,False,False
+2025,2,Chinese Grand Prix,OCO,HAD,11,12,1.133,-1.579,-2.712,True,True
+2025,2,Chinese Grand Prix,RUS,NOR,14,15,2.443,-0.47,-2.913,True,True
+2025,2,Chinese Grand Prix,TSU,ANT,11,12,1.725,-0.392,-2.117,True,True
+2025,2,Chinese Grand Prix,TSU,STR,35,36,2.316,2.255,-0.061,False,False
+2025,3,Japanese Grand Prix,BOR,OCO,31,32,1.2,1.072,-0.128,False,False
+2025,3,Japanese Grand Prix,OCO,SAI,32,33,1.362,1.169,-0.193,False,False
+2025,3,Japanese Grand Prix,PIA,NOR,20,21,2.634,1.906,-0.728,False,False
+2025,3,Japanese Grand Prix,RUS,LEC,19,21,2.146,1.871,-0.275,False,False
+2025,3,Japanese Grand Prix,TSU,GAS,23,24,0.694,-6.087,-6.781,True,True
+2025,4,Bahrain Grand Prix,BEA,ALB,14,16,1.518,-5.599,-7.117,True,True
+2025,4,Bahrain Grand Prix,DOO,TSU,9,11,0.897,-5.002,-5.899,True,True
+2025,4,Bahrain Grand Prix,LAW,ALO,14,16,1.707,-0.444,-2.151,True,True
+2025,4,Bahrain Grand Prix,OCO,DOO,8,9,0.797,-2.833,-3.63,True,True
+2025,4,Bahrain Grand Prix,STR,LAW,12,14,1.996,-4.096,-6.092,True,True
+2025,4,Bahrain Grand Prix,VER,ANT,10,12,1.232,-0.835,-2.067,True,True
+2025,4,Bahrain Grand Prix,VER,ANT,26,27,2.203,1.9,-0.303,False,False
+2025,5,Saudi Arabian Grand Prix,ALO,LAW,19,20,1.449,2.291,0.842,False,False
+2025,7,Emilia Romagna Grand Prix,GAS,BOR,9,12,0.94,-3.584,-4.524,True,True
+2025,7,Emilia Romagna Grand Prix,LAW,BOR,10,12,1.893,-2.36,-4.253,True,True
+2025,7,Emilia Romagna Grand Prix,SAI,ALO,11,12,0.736,0.444,-0.292,False,False
+2025,8,Monaco Grand Prix,OCO,HAM,16,18,2.633,8.041,5.408,False,False
+2025,8,Monaco Grand Prix,PIA,LEC,20,22,2.814,2.816,0.002,False,False
+2025,9,Spanish Grand Prix,OCO,TSU,43,44,2.187,-0.991,-3.178,True,True
+2025,11,Austrian Grand Prix,GAS,ALB,12,13,1.082,4.448,3.366,False,False
+2025,11,Austrian Grand Prix,GAS,BEA,38,39,2.03,3.08,1.05,False,False
+2025,13,Belgian Grand Prix,ALO,ANT,11,12,1.352,-7.888,-9.24,True,True
+2025,13,Belgian Grand Prix,ALO,ANT,29,30,1.924,1.092,-0.832,False,False
+2025,13,Belgian Grand Prix,HAM,BEA,11,12,1.037,-8.767,-9.804,True,True
+2025,13,Belgian Grand Prix,LAW,HAD,12,13,0.59,-9.156,-9.746,True,True
+2025,13,Belgian Grand Prix,SAI,COL,26,28,0.866,-1.553,-2.419,True,True
+2025,14,Hungarian Grand Prix,PIA,LEC,18,19,2.598,1.267,-1.331,False,True
+2025,17,Azerbaijan Grand Prix,ANT,LAW,18,20,0.087,-0.057,-0.144,True,False
+2025,17,Azerbaijan Grand Prix,NOR,TSU,37,38,2.045,0.764,-1.281,False,True
+2025,20,Mexico City Grand Prix,ANT,RUS,47,48,1.335,4.093,2.758,False,False
+2025,20,Mexico City Grand Prix,PIA,RUS,24,25,1.222,1.417,0.195,False,False
+2025,21,São Paulo Grand Prix,ALB,HUL,35,36,1.24,0.654,-0.586,False,False
+2025,21,São Paulo Grand Prix,BEA,HAD,17,18,1.412,-3.414,-4.826,True,True
+2025,21,São Paulo Grand Prix,GAS,LAW,18,19,0.605,-1.508,-2.113,True,True
+2025,22,Las Vegas Grand Prix,HAM,HUL,29,30,0.809,3.027,2.218,False,False
+2025,22,Las Vegas Grand Prix,PIA,LEC,21,24,1.58,-2.175,-3.755,True,True
+2025,23,Qatar Grand Prix,GAS,OCO,32,34,0.943,3.456,2.513,False,False

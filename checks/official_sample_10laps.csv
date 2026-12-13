@@ -1,0 +1,11 @@
+season,round,event,driver,lap_number,lap_time_s,compound,tyre_life
+2024,1,Bahrain Grand Prix,ALO,28,97.256,HARD,13.0
+2024,1,Bahrain Grand Prix,BOT,47,96.604,HARD,17.0
+2024,6,Miami Grand Prix,STR,26,93.698,HARD,16.0
+2024,8,Monaco Grand Prix,SAI,28,79.281,HARD,28.0
+2024,11,Austrian Grand Prix,ZHO,10,72.335,HARD,10.0
+2024,18,Singapore Grand Prix,SAI,23,98.424,HARD,10.0
+2025,10,Canadian Grand Prix,HAM,25,76.589,HARD,11.0
+2025,15,Dutch Grand Prix,ALB,12,76.614,MEDIUM,12.0
+2025,18,Singapore Grand Prix,TSU,23,98.116,HARD,10.0
+2025,18,Singapore Grand Prix,HAM,57,95.241,SOFT,14.0

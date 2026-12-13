@@ -1,0 +1,79 @@
+{
+  "n_events": 48,
+  "n_laps_raw": 52894,
+  "n_laps_kept": 40151,
+  "median_slope_s_per_lap": {
+    "2024_HARD": -0.0029,
+    "2024_MEDIUM": 0.0172,
+    "2024_SOFT": 0.0165,
+    "2025_HARD": -0.0148,
+    "2025_MEDIUM": 0.0011,
+    "2025_SOFT": 0.0079
+  },
+  "n_undercut_attempts": 97,
+  "undercut_success_rate": 0.4948,
+  "undercut_success_gain_rate": 0.5464,
+  "undercut_ci": [
+    0.39746,
+    0.59263
+  ],
+  "rain_events": [
+    "2024 Canadian Grand Prix",
+    "2024 British Grand Prix",
+    "2024 São Paulo Grand Prix",
+    "2025 Australian Grand Prix",
+    "2025 British Grand Prix",
+    "2025 Belgian Grand Prix"
+  ],
+  "compound_pairs": {
+    "2024_SOFT-HARD": {
+      "median": 0.0154,
+      "ci": [
+        -0.0687,
+        0.0785
+      ],
+      "n_events": 16
+    },
+    "2025_SOFT-HARD": {
+      "median": 0.0096,
+      "ci": [
+        -0.03,
+        0.0265
+      ],
+      "n_events": 14
+    },
+    "2024_SOFT-MEDIUM": {
+      "median": 0.0089,
+      "ci": [
+        -0.0837,
+        0.0704
+      ],
+      "n_events": 15
+    },
+    "2025_SOFT-MEDIUM": {
+      "median": 0.0205,
+      "ci": [
+        0.0023,
+        0.0274
+      ],
+      "n_events": 14
+    },
+    "2024_MEDIUM-HARD": {
+      "median": 0.0046,
+      "ci": [
+        -0.003,
+        0.0207
+      ],
+      "n_events": 20
+    },
+    "2025_MEDIUM-HARD": {
+      "median": 0.0043,
+      "ci": [
+        -0.0016,
+        0.0193
+      ],
+      "n_events": 21
+    }
+  },
+  "seed": 42
+}

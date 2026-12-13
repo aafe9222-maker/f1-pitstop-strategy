@@ -1,0 +1,21 @@
+# 金鑰與個人設定
+.env
+.claude/settings.local.json
+
+# 虛擬環境
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 資料：FastF1 快取與中間檔可由程式重新產生，且 F1 資料不重新散布
+data/cache/
+data/interim/
+data/processed/
+
+# 執行紀錄（每人電腦不同）
+outputs/logs/
+
+# 系統檔
+.DS_Store
+Thumbs.db

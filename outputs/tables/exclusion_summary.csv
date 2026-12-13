@@ -1,0 +1,10 @@
+reason,n_laps,description
+kept,40151,保留
+rain_race,5980,雨戰（有車手換上雨胎），乾地胎衰退不可比
+track_status,2622,非綠旗圈（黃旗、安全車 SC、虛擬安全車 VSC、紅旗）
+pit_in_lap,1322,進站圈：最後一段包含進維修區
+pit_out_lap,1304,出站圈：包含出維修區與暖胎
+first_lap,790,第 1 圈：起跑、滿油、車陣擁擠
+deleted,444,被大會刪除的圈（例如超出賽道界線）
+slow_outlier,141,比該車手在該站保留圈中位數慢超過門檻（例如交通、失誤）
+no_lap_time,140,沒有單圈時間（例如退賽、計時缺漏）

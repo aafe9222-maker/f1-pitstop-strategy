@@ -2,6 +2,12 @@
 
 **成果網頁：https://aafe9222-maker.github.io/f1-pitstop-strategy/**
 
+**最後交付：**
+- 規劃書 PRD：[`docs/00_PRD.md`](docs/00_PRD.md)
+- 給 Claude Code 的專案規則：[`CLAUDE.md`](CLAUDE.md)
+- 重跑與核對數字的 Skill：[`.claude/skills/f1-check/SKILL.md`](.claude/skills/f1-check/SKILL.md)
+- 成果網頁：[`index.html`](index.html)（上面的網址）；10 分鐘報告講稿：[`docs/10分鐘講稿.md`](docs/10分鐘講稿.md)
+
 | 角色 | 學號 | 姓名 | 負責 |
 |---|---|---|---|
 | A 資料與查證 | Mxxxxxxx | | 擷取、清洗、合規、資料字典、查證紀錄、一鍵重跑 |

@@ -42,6 +42,28 @@ def fig_degradation(deg: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def fig_curve(cur: pd.DataFrame) -> None:
+    seasons = sorted(cur["season"].unique())
+    fig, axes = plt.subplots(1, len(seasons), figsize=(5 * len(seasons), 4), sharey=True, squeeze=False)
+    for ax, season in zip(axes[0], seasons):
+        for comp in DRY_COMPOUNDS:
+            c = cur[(cur["season"] == season) & (cur["compound"] == comp)]
+            if c.empty:
+                continue
+            ax.fill_between(c["laps_on_tyre"], c["ci_low"], c["ci_high"], color=COLORS[comp], alpha=0.15)
+            ax.plot(c["laps_on_tyre"], c["delta_s"], color=COLORS[comp], lw=2,
+                    label=f"{comp}（第 1 圈 {c['n_stints'].iloc[1]} 段 stint）")
+        ax.axhline(0, color="grey", lw=0.5)
+        ax.set_title(f"{season} 賽季")
+        ax.set_xlabel("這套胎跑了幾圈（從 stint 第一個有效圈算起）")
+        ax.legend(fontsize=8)
+    axes[0][0].set_ylabel("比第一個有效圈慢幾秒（秒）")
+    fig.suptitle("各輪胎配方衰退曲線（線 = 平均，色帶 = 95% 可能範圍；沒扣燃油；某圈數少於 30 段 stint 就不畫）", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(PATHS.figures / "degradation_curve.png", dpi=150)
+    plt.close(fig)
+
+
 def fig_exclusions(summary: pd.DataFrame) -> None:
     s = summary.sort_values("n_laps")
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -82,6 +104,7 @@ def fig_undercut(summary: pd.DataFrame) -> None:
 def main(cfg: dict) -> None:
     PATHS.figures.mkdir(parents=True, exist_ok=True)
     fig_degradation(pd.read_csv(PATHS.degradation))
+    fig_curve(pd.read_csv(PATHS.tables / "degradation_curve.csv"))
     fig_exclusions(pd.read_csv(PATHS.exclusion_summary))
     fig_undercut(pd.read_csv(PATHS.tables / "undercut_by_event.csv"))
     log.info("圖表輸出到 %s", PATHS.figures)

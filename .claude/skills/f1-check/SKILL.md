@@ -33,6 +33,7 @@ if ($LASTEXITCODE -ne 0) { Get-Content (Join-Path $checkDir 'run.log') -Tail 30;
 |---|---|---|
 | 自動檢查 | 第 2 步 exit code | 0（s06 的 assert 全過，包含「敏感度分析基準 = 正式結果」） |
 | 獨立程式比對 | `.venv\Scripts\python.exe checks\independent_check.py`，看 `checks/independent_check_result.md` | 衰退斜率 113／113 組一致；undercut 97／97 筆一致 |
+| 衰退曲線 | `outputs/tables/degradation_curve.csv`、`outputs/figures/degradation_curve.png` | 兩季、三種胎各一條；第 0 圈都是 0。網頁第 3 章的說明句由程式算，數字變了不用手改 |
 | 敏感度分析 | `outputs/tables/sensitivity.csv` | 基準情境「軟−硬」範圍包含 0；min_stint_8（兩季）和 rain_any_rainfall（2025）範圍大於 0。這三格變了要改網頁和報告的結論句。undercut 成功率隨起始差距變大而下降 |
 
 ## 4. 比對關鍵數字

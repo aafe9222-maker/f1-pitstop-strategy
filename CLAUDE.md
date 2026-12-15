@@ -10,6 +10,7 @@
 - 讀者：F1 車迷頻道的影片製作團隊（做「進站策略」科普影片）
 - 規劃：`docs/00_PRD.md`；分工：`team/`；過程：`docs/專題過程.md`；結果：`docs/05_情報報告.md`、`index.html`（成果網頁）
 - 課程三條紀律：**查證、可重現、誠實**
+- 最後交付：PRD、`CLAUDE.md`、Skill（`.claude/skills/f1-check/`）、成果網頁，全部放在 GitHub（網頁用 GitHub Pages）；發表約 10 分鐘，只講結果
 
 ## 開始前：先問是 A 還是 B
 

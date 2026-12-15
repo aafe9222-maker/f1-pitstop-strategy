@@ -27,6 +27,7 @@ def main() -> None:
         "events": recs("event_summary.csv"),
         "deg": recs("degradation.csv", ["season", "round", "event", "compound", "slope_s_per_lap", "ci_low", "ci_high", "n_stints"]),
         "pairs": recs("compound_pairs.csv"),
+        "curve": recs("degradation_curve.csv"),
         "ucEvent": recs("undercut_by_event.csv"),
         "ucGap": recs("undercut_by_gap.csv"),
         "sens": recs("sensitivity.csv"),

@@ -57,8 +57,10 @@ def fig_curve(cur: pd.DataFrame) -> None:
         ax.set_title(f"{season} 賽季")
         ax.set_xlabel("這套胎跑了幾圈（從 stint 第一個有效圈算起）")
         ax.legend(fontsize=8)
-    axes[0][0].set_ylabel("比第一個有效圈慢幾秒（秒）")
-    fig.suptitle("各輪胎配方衰退曲線（線 = 平均，色帶 = 95% 可能範圍；沒扣燃油；某圈數少於 30 段 stint 就不畫）", fontsize=10)
+    axes[0][0].set_ylabel("比剛換胎時慢幾秒（秒，往下＝變慢）")
+    axes[0][0].invert_yaxis()  # 往下＝變慢，和網頁一致（兩張子圖共用 y 軸，翻一次就好）
+    axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: "一樣" if abs(v) < 1e-9 else f"{'慢' if v > 0 else '快'} {abs(v):g}"))
+    fig.suptitle("各輪胎配方衰退曲線（往下＝變慢；線 = 平均，色帶 = 95% 可能範圍；沒扣燃油；某圈數少於 30 段 stint 就不畫）", fontsize=10)
     fig.tight_layout()
     fig.savefig(PATHS.figures / "degradation_curve.png", dpi=150)
     plt.close(fig)

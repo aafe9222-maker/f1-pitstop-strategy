@@ -45,15 +45,21 @@ main{padding:24px 28px 0 36px;min-width:0}
 }
 
 /* ── 標題區 ── */
-.masthead{background:var(--carbon);color:#fff;border-radius:3px;padding:30px 32px 26px;position:relative;overflow:hidden}
+/* 碳纖維紋路：深色面板共用 */
+.carbon{background-color:var(--carbon);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
+.masthead{color:#fff;border-radius:3px;padding:30px 32px 150px;position:relative;overflow:hidden}
+.masthead > *{position:relative;z-index:1}
+.masthead .car{position:absolute;z-index:0;right:24px;bottom:10px;width:min(600px,78%);height:auto}
+.masthead .speed{position:absolute;z-index:0;left:0;bottom:30px;width:52%;height:90px;background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(255,255,255,.07) 13px 15px);-webkit-mask:linear-gradient(90deg,transparent,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 70%,transparent)}
 .masthead::after{content:"";position:absolute;right:0;top:0;bottom:0;width:120px;background:linear-gradient(105deg,transparent 0 30%,var(--soft) 30% 45%,transparent 45% 55%,var(--medium) 55% 70%,transparent 70% 80%,var(--hard) 80%);opacity:.95}
 .masthead h1{font:700 clamp(30px,4.6vw,46px)/1.12 var(--text);margin:0 140px 14px 0;letter-spacing:.01em}
 .masthead p{margin:0 140px 0 0;color:#d4d8df;max-width:36em}
-@media (max-width:600px){.masthead::after{width:44px}.masthead h1,.masthead p{margin-right:50px}.masthead{padding:24px 20px}}
+@media (max-width:600px){.masthead::after{width:44px}.masthead h1,.masthead p{margin-right:50px}.masthead{padding:24px 20px 110px}.masthead .car{width:92%;right:4%}}
 
 /* ── 章節 ── */
 .chapter{padding:46px 0 10px}
-.chapter > h2{display:flex;align-items:baseline;gap:14px;font:700 28px/1.25 var(--text);margin:0 0 6px}
+.chapter > h2{display:flex;align-items:baseline;gap:14px;font:700 28px/1.25 var(--text);margin:0 0 10px;padding-bottom:12px;position:relative}
+.chapter > h2::after{content:"";position:absolute;left:0;bottom:0;width:112px;height:6px;background:repeating-linear-gradient(90deg,var(--soft) 0 14px,#fff 14px 28px);outline:1px solid #c9cdd4}  /* 路緣石 */
 .chapter > h2 .pos{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:34px;background:var(--carbon);color:#fff;font:700 21px var(--num);transform:skewX(-12deg);border-radius:2px}
 .chapter > h2 .pos b{transform:skewX(12deg);font-weight:700}
 .chapter > .intro{color:var(--sub);margin:0 0 18px;max-width:40em}
@@ -92,7 +98,8 @@ p,li{max-width:42em}
 .frames{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .frame{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:12px 14px}
 .frame .lap{font-weight:700;font-size:14px;color:var(--sub)}
-.frame svg{display:block;width:100%;height:auto;margin:6px 0}
+.frame svg{display:block;width:100%;max-width:340px;height:auto;margin:6px auto}
+.frame svg text{font:11px var(--text);fill:var(--ink)} .frame svg .sm{font-size:9.5px;fill:var(--sub)}
 .frame p{margin:0;font-size:15px}
 @media (max-width:720px){.frames{grid-template-columns:1fr}}
 
@@ -217,7 +224,8 @@ td.r{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;w
 .mini th,.mini td{text-align:right}.mini th:first-child,.mini td:first-child{text-align:left}
 /* 滑鼠移上去的說明框 */
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--carbon);color:#fff;font-size:14px;line-height:1.5;padding:8px 12px;border-radius:3px;white-space:pre-line;max-width:260px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
-footer{margin:56px 0 0;padding:22px 0 30px;border-top:1px solid var(--rule);color:var(--sub);font-size:13.5px}
+footer{margin:56px 0 0;padding:22px 0 30px;color:var(--sub);font-size:13.5px}
+footer::before{content:"";display:block;height:16px;margin-bottom:18px;background:conic-gradient(var(--carbon) 25%,#fff 0 50%,var(--carbon) 0 75%,#fff 0) 0 0/16px 16px;border:1px solid var(--carbon)}  /* 方格旗：終點 */
 footer p{max-width:none}
 </style>
 </head>
@@ -241,9 +249,25 @@ footer p{max-width:none}
 <main>
 
 <section class="chapter" id="c1" style="padding-top:0">
-  <header class="masthead">
+  <header class="masthead carbon">
     <h1>進站時機，換得到名次嗎？</h1>
     <p>我們整理了 2024、2025 兩季 F1 正賽的每一圈計時資料，幫車迷頻道的「進站策略」影片，找出有數據撐腰的說法。</p>
+    <div class="speed" aria-hidden="true"></div>
+    <svg class="car" viewBox="0 0 600 160" aria-hidden="true">
+      <g fill="#353a46" stroke="#565d6b" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M18,36 h66 v9 h-66z M24,50 h58 v6 h-58z"/><path d="M22,36 h9 v80 h-9z"/>
+        <path d="M60,56 L96,104 L90,108 L54,60z"/>
+        <path d="M70,124 C112,108 166,74 214,58 L248,48 L264,48 L270,66 L302,70 C334,72 350,80 366,86 L522,108 C548,112 572,118 592,124 L592,130 L70,130z"/>
+        <path d="M60,130 h486 v7 h-486z"/>
+        <path d="M516,138 h80 v5 h-80z M586,120 h7 v24 h-7z"/>
+      </g>
+      <path d="M286,72 C298,50 330,50 348,78" fill="none" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="317" cy="66" r="10" fill="#7a2fc0"/>
+      <ellipse cx="255" cy="58" rx="5" ry="7" fill="#15171c"/>
+      <path d="M380,100 L470,112" stroke="#d7261e" stroke-width="3" stroke-linecap="round"/>
+      <g><circle cx="128" cy="118" r="36" fill="#121418"/><circle cx="128" cy="118" r="27" fill="none" stroke="#d7261e" stroke-width="2.5"/><circle cx="128" cy="118" r="15" fill="#2a2e38" stroke="#4a505c"/></g>
+      <g><circle cx="470" cy="122" r="32" fill="#121418"/><circle cx="470" cy="122" r="24" fill="none" stroke="#d7261e" stroke-width="2.5"/><circle cx="470" cy="122" r="13" fill="#2a2e38" stroke="#4a505c"/></g>
+    </svg>
   </header>
   <div class="kpis">
     <div><b>2</b>個賽季</div>
@@ -272,15 +296,19 @@ footer p{max-width:none}
 
   <h3>提前進站搶位（undercut）</h3>
   <p>跟在別人後面、很難直接超車時，乾脆先進站換新胎。新胎跑得快，等前車也進站、出來的時候，自己已經在前面了。</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <pattern id="kerb" width="12" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="3" fill="#d7261e"/><rect x="6" width="6" height="3" fill="#fff"/></pattern>
+    <symbol id="topcar" viewBox="0 0 40 16"><rect x="0" y="2" width="4" height="12" fill="currentColor"/><path d="M4,6.5 L14,5 L22,5.5 L34,7 L40,7.6 L40,8.4 L34,9 L22,10.5 L14,11 L4,9.5Z" fill="currentColor"/><ellipse cx="17" cy="8" rx="7" ry="4.2" fill="currentColor"/><rect x="35" y="1.5" width="3.5" height="13" fill="currentColor"/><g fill="#111"><rect x="6" y="0" width="6" height="3.5" rx="1"/><rect x="6" y="12.5" width="6" height="3.5" rx="1"/><rect x="28" y="0.5" width="5" height="3" rx="1"/><rect x="28" y="12.5" width="5" height="3" rx="1"/><ellipse cx="21" cy="8" rx="2.6" ry="1.6"/></g></symbol>
+  </defs></svg>
   <div class="frames">
     <div class="frame"><span class="lap">第 1 步　進站前</span>
-      <svg viewBox="0 0 220 74" role="img" aria-label="後車落後前車 1.2 秒"><line x1="8" y1="42" x2="212" y2="42" stroke="#cfd3da" stroke-width="16" stroke-linecap="round"/><polygon points="140,34 160,42 140,50" fill="#1d2028"/><text x="150" y="22" text-anchor="middle">前車</text><polygon points="90,34 110,42 90,50" fill="#7a2fc0"/><text x="100" y="22" text-anchor="middle">後車</text><text x="125" y="70" text-anchor="middle" class="n muted">差 1.2 秒</text></svg>
+      <svg viewBox="0 0 240 96" role="img" aria-label="後車在賽道上落後前車，例如差 1.2 秒"><rect x="4" y="18" width="232" height="34" fill="#c4c8cf"/><rect x="4" y="15" width="232" height="3" fill="url(#kerb)"/><rect x="4" y="52" width="232" height="2" fill="#fff"/><rect x="4" y="60" width="232" height="22" fill="#e6e8ec"/><line x1="4" y1="60" x2="236" y2="60" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/><text x="8" y="91" class="sm">維修區</text><use href="#topcar" x="62" y="28" width="36" height="14" style="color:#7a2fc0"/><use href="#topcar" x="136" y="28" width="36" height="14" style="color:#1d2028"/><text x="80" y="11" text-anchor="middle">後車</text><text x="154" y="11" text-anchor="middle">前車</text><text x="236" y="91" text-anchor="end" class="sm">例：差 1.2 秒</text></svg>
       <p>後車跟在前車後面，很難直接超車。</p></div>
     <div class="frame"><span class="lap">第 2 步　後車先進站</span>
-      <svg viewBox="0 0 220 74" role="img" aria-label="後車進站換新胎"><line x1="8" y1="42" x2="212" y2="42" stroke="#cfd3da" stroke-width="16" stroke-linecap="round"/><polygon points="170,34 190,42 170,50" fill="#1d2028"/><text x="180" y="22" text-anchor="middle">前車</text><rect x="30" y="56" width="110" height="16" fill="#efe5fa"/><text x="44" y="68" class="muted" style="font-size:11px">維修區</text><polygon points="96,57 112,64 96,71" fill="#7a2fc0"/><text x="104" y="22" text-anchor="middle">後車換新胎</text></svg>
+      <svg viewBox="0 0 240 96" role="img" aria-label="後車進維修區換新胎，前車留在賽道上"><rect x="4" y="18" width="232" height="34" fill="#c4c8cf"/><rect x="4" y="15" width="232" height="3" fill="url(#kerb)"/><rect x="4" y="52" width="232" height="2" fill="#fff"/><rect x="4" y="60" width="232" height="22" fill="#e6e8ec"/><line x1="4" y1="60" x2="236" y2="60" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/><text x="8" y="91" class="sm">維修區</text><use href="#topcar" x="52" y="64" width="36" height="14" style="color:#7a2fc0"/><use href="#topcar" x="150" y="28" width="36" height="14" style="color:#1d2028"/><text x="168" y="11" text-anchor="middle">前車（舊胎）</text><text x="94" y="75" class="sm" style="fill:var(--ink)">後車進站換新胎</text></svg>
       <p>後車換上新胎，接下來幾圈跑得比還在用舊胎的前車快。</p></div>
     <div class="frame"><span class="lap">第 3 步　前車晚幾圈才進站</span>
-      <svg viewBox="0 0 220 74" role="img" aria-label="前車出站時後車已在前面"><line x1="8" y1="42" x2="212" y2="42" stroke="#cfd3da" stroke-width="16" stroke-linecap="round"/><polygon points="150,34 170,42 150,50" fill="#7a2fc0"/><text x="160" y="22" text-anchor="middle">後車</text><polygon points="96,34 116,42 96,50" fill="#1d2028"/><text x="106" y="22" text-anchor="middle">前車出站</text></svg>
+      <svg viewBox="0 0 240 96" role="img" aria-label="前車從維修區出來時，後車已經在前面"><rect x="4" y="18" width="232" height="34" fill="#c4c8cf"/><rect x="4" y="15" width="232" height="3" fill="url(#kerb)"/><rect x="4" y="52" width="232" height="2" fill="#fff"/><rect x="4" y="60" width="232" height="22" fill="#e6e8ec"/><line x1="4" y1="60" x2="236" y2="60" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/><text x="8" y="91" class="sm">維修區</text><use href="#topcar" x="168" y="28" width="36" height="14" style="color:#7a2fc0"/><use href="#topcar" x="96" y="64" width="36" height="14" style="color:#1d2028"/><text x="186" y="11" text-anchor="middle">後車（新胎）</text><text x="92" y="75" text-anchor="end" class="sm" style="fill:var(--ink)">前車出站 →</text></svg>
       <p>前車出站時，後車已經在前面，就是<b style="color:var(--purple)">成功</b>。</p></div>
   </div>
   <p class="how">安全車出來時全場減速，進站幾乎不吃虧，跟平常不一樣，所以那些圈我們都不算。</p>
@@ -352,7 +380,7 @@ footer p{max-width:none}
   </div>
   <p id="gapWhy"></p>
 
-  <h3>哪些分站比較高？</h3>
+  <h3>8 個分站的成功率（次數少，只能參考）</h3>
   <p id="eventSentence"></p>
   <div class="panel">
     <div class="rank" id="rankChart"></div>
@@ -537,7 +565,7 @@ const RULE = {
 toggle($("ruleSeason"), SEASONS.map(s => [s, s + " 年規定"]), 2024, v => $("seasonRule").textContent = RULE[v]);
 
 // 3 輪胎
-$("v3").innerHTML = `軟胎掉得稍微快一點，但差很小：同一站裡，軟胎每圈比硬胎多掉 <span class="n">${fmt(sh[0].median_diff_s_per_lap)}</span> 秒（2024）和 <span class="n">${fmt(sh[1].median_diff_s_per_lap)}</span> 秒（2025），跑 20 圈累積約 <span class="n">${fmt(20 * shMax, 1)}</span> 秒。`
+$("v3").innerHTML = `軟胎掉得稍微快一點，但差很小：同一站裡，軟胎每圈比硬胎多掉 <span class="n">${fmt(sh[0].median_diff_s_per_lap)}</span> 秒（2024）和 <span class="n">${fmt(sh[1].median_diff_s_per_lap)}</span> 秒（2025），跑 20 圈累積約 <span class="n">${[...new Set(sh.map(r => fmt(20 * r.median_diff_s_per_lap, 1)))].sort().join("–")}</span> 秒。`
   + `<small>在我們的規則下，可能範圍包含 0，統計上還分不出來；${sensPos.length ? `換成「${sensPos.map(sensName).join("」或「")}」時就分得出來。所以方向是軟胎較快，大小還不確定。` : "換規則也一樣。"}</small>`;
 function drawCurve(s) {
   const C = D.curve.filter(r => r.season == s), maxK = Math.max(...D.curve.map(r => r.laps_on_tyre));
@@ -727,7 +755,7 @@ showTL(0);
 
 // 6 結論
 $("finish").innerHTML = [
-  ["#c3", `${fmt(shMax, 2)} 秒`, "軟胎每圈比硬胎多掉的時間，兩季都很小；方向是軟胎較快，但統計上還不確定。"],
+  ["#c3", `${fmt(shMax, 2)} 秒`, "軟胎每圈比硬胎多掉的時間，兩季都很小；方向是軟胎掉得較快，但統計上還不確定。"],
   ["#c4", pct(K.undercut_success_rate, 0), `提前進站搶位的成功率（${K.n_undercut_attempts} 次）：不是必勝招，大約一半。`],
   ["#gapChart", pct(gk(gap[0]), 0), `差 1 秒內的成功率。差距才是成敗關鍵：差 2–3 秒只剩 ${pct(gk(gap[2]), 0)}。`],
   ["#c4", `${maxUc} 次`, "單一分站最多的嘗試次數：太少，分站排名不可靠。"],

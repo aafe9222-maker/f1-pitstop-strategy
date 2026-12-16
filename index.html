@@ -168,8 +168,8 @@ td.r{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;w
 
 /* 結論列表 */
 .finish{list-style:none;padding:0;margin:12px 0}
-.finish li{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule);max-width:none}
-.finish .big{font:700 28px/1.1 var(--num);color:var(--purple);text-decoration:none}
+.finish li{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule);max-width:none}
+.finish .big{font:700 28px/1.1 var(--num);color:var(--purple);text-decoration:none;white-space:nowrap}
 @media (max-width:600px){.finish li{grid-template-columns:1fr;gap:2px}}
 
 .check{list-style:none;padding:0;margin:8px 0}
@@ -433,7 +433,7 @@ footer p{max-width:none}
   <ul class="finish" id="finish"></ul>
   <h3>影片腳本：三句話，和一定要加的但書</h3>
   <div class="quotes">
-    <div class="quote"><div class="top">重點 1　輪胎<a href="#c3">看第 3 章</a></div><p class="say">「軟胎掉得快一點，但比賽裡的差距，比大家想的小。」</p><p class="but">但書：只看天氣乾的比賽；同一站裡每圈只差約 0.01 秒，統計上還不確定。</p></div>
+    <div class="quote"><div class="top">重點 1　輪胎<a href="#c3">看第 3 章</a></div><p class="say">「軟胎掉得快一點，但比賽裡的差距，比大家想的小。」</p><p class="but">但書：只看天氣乾的比賽；同一站裡每圈只差約 <span class="n" id="shQuote"></span> 秒，統計上還不確定。</p></div>
     <div class="quote"><div class="top">重點 2　提前進站<a href="#c4">看第 4 章</a></div><p class="say">「提前進站搶位，大約每兩次成功一次。」</p><p class="but">但書：只算進站前差 3 秒內、沒有安全車的情況。</p></div>
     <div class="quote"><div class="top">重點 3　差距<a href="#gapChart">看差距圖</a></div><p class="say">「差 1 秒內，十次有八次成功；差 2 到 3 秒，只剩兩次。」</p><p class="but">但書：每組只有 30 多次，是描述過去，不是保證。</p></div>
   </div>
@@ -527,7 +527,8 @@ document.querySelectorAll(".chapter").forEach(s => io.observe(s));
 
 const pair = (s, p) => D.pairs.find(r => r.season == s && r.pair === p);
 const sh = SEASONS.map(s => pair(s, "SOFT-HARD"));
-const shMax = Math.max(...sh.map(r => r.median_diff_s_per_lap));
+const shTxt = [...new Set(sh.map(r => fmt(r.median_diff_s_per_lap, 2)))].sort().join("–");  // 兩季各自四捨五入，例如 0.01–0.02
+$("shQuote").textContent = shTxt;
 const gap = D.ucGap, gk = r => r.k / r.n;
 const kSucc = Math.round(K.undercut_success_rate * K.n_undercut_attempts);
 const sens = Object.fromEntries(D.sens.map(r => [r.scenario, r]));
@@ -535,7 +536,7 @@ const sensPos = D.sens.filter(r => SEASONS.some(y => r[`soft_hard_${y}_ci_low`] 
 
 // 1 開場答案
 $("answers").innerHTML = [
-  ["#c3", "輪胎掉多快？", `軟胎掉得稍快，但每圈只比硬胎多掉約 ${fmt(shMax, 2)} 秒`],
+  ["#c3", "輪胎掉多快？", `軟胎掉得稍快，但每圈只比硬胎多掉約 ${shTxt} 秒`],
   ["#c4", "提前進站搶位有用嗎？", `${K.n_undercut_attempts} 次裡成功 ${kSucc} 次，大約一半`],
   ["#gapChart", "什麼時候最有用？", `差 1 秒內，十次有 ${Math.round(10 * gk(gap[0]))} 次成功；差 2–3 秒，剩 ${Math.round(10 * gk(gap[2]))} 次`],
 ].map(([h, q, a], i) => `<li><a href="${h}"><span class="pos">${i + 1}</span><span><span class="q">${q}</span><span class="a">${a}</span></span><span class="go">看圖</span></a></li>`).join("");
@@ -738,7 +739,7 @@ showTL(0);
 
 // 6 結論
 $("finish").innerHTML = [
-  ["#c3", `${fmt(shMax, 2)} 秒`, "軟胎每圈比硬胎多掉的時間，兩季都很小；方向是軟胎掉得較快，但統計上還不確定。"],
+  ["#c3", `${shTxt} 秒`, "軟胎每圈比硬胎多掉的時間，兩季都很小；方向是軟胎掉得較快，但統計上還不確定。"],
   ["#c4", pct(K.undercut_success_rate, 0), `提前進站搶位的成功率（${K.n_undercut_attempts} 次）：不是必勝招，大約一半。`],
   ["#gapChart", pct(gk(gap[0]), 0), `差 1 秒內的成功率。差距才是成敗關鍵：差 2–3 秒只剩 ${pct(gk(gap[2]), 0)}。`],
   ["#c4", `${maxUc} 次`, "單一分站最多的嘗試次數：太少，分站排名不可靠。"],

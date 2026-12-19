@@ -338,7 +338,7 @@ const circBy = c => Object.entries(c.by).map(([s, n]) => `${s} 年 ${n} 次`).jo
 console.assert(CIRC.reduce((a, c) => a + c.n, 0) === D.key.n_undercut_attempts, "賽道合併後總次數不對");
 const circNote = `合併兩季同一條賽道，5 次以上有 ${circBig.length} 站。可能範圍整段低於平均的只有${circSureLo.map(c => short(c.event)).join("、") || "（沒有）"}${circSureHi.length ? `，整段高於平均的是${circSureHi.map(c => short(c.event)).join("、")}` : "，沒有一站整段高於平均"}；其他站都跨過平均線，還分不出高低。`;
 $("answers").innerHTML = [
-  ["輪胎掉多快？", `軟胎每圈只多掉一點點，但跑 20 圈會疊成約 <b class="p n">${totTxt}</b> 秒`],
+  ["輪胎掉多快？", `軟胎看起來掉得快一點，跑 20 圈約多 <b class="p n">${totTxt}</b> 秒，但統計上還說不準`],
   ["提前進站搶位有用嗎？", `<b class="p n">${K.n_undercut_attempts}</b> 次裡成功 <b class="p n">${nWin}</b> 次，大約一半`],
   ["哪些分站比較高？", `${circTop.map(c => short(c.event)).join("、")}看起來較高，但還不確定；${circSureLo.map(c => short(c.event)).join("、")}確定較低（${circSureLo.map(c => `<b class="p n">${c.n}</b> 次成功 <b class="p n">${c.k}</b> 次`).join("、")}）`],
   ["什麼時候最有用？", `差 1 秒內，十次有 <b class="p n">${Math.round(10 * gk(gap[0]))}</b> 次成功；差 2–3 秒，剩 <b class="p n">${Math.round(10 * gk(gap[2]))}</b> 次`],
@@ -535,9 +535,9 @@ $("bars").addEventListener("click", ev => { const r = ev.target.closest(".row[da
 
 // 6 三句話
 $("quotes").innerHTML = [
-  ["「軟胎每圈只多掉一點點，但跑 20 圈，會疊成幾秒的差距。」", "但書：只看天氣乾的比賽；統計上還不確定。"],
-  ["「提前進站搶位，大約每兩次成功一次。」", "但書：只算進站前差 3 秒內、沒有安全車的情況。"],
-  [`「差 1 秒內，十次有${ZHN[Math.round(10 * gk(gap[0]))]}次成功；差 2 到 3 秒，只剩${ZHN[Math.round(10 * gk(gap[2]))]}次。」`, "但書：每組只有 30 多次，是描述過去，不是保證。"],
+  ["「軟胎看起來掉得比硬胎快一點，但差多少，兩季的資料還說不準。」", "但書：只看天氣乾的比賽；可能範圍包含 0，也可能其實沒差。"],
+  ["「提前進站搶位，大約每兩次成功一次。」", `但書：只算進站前差 3 秒內、沒有安全車的情況。同樣情況下，晚進站或不進站只有約${ZHN[Math.round(10 * Math.max(...D.ucBase.filter(r => ["overcut", "no_pit"].includes(r.scenario) && r.gap_group === "全部").map(r => r.success_rate)))]}成能跑到前面；但這不是因果證明。`],
+  [`「差 1 秒內，十次有${ZHN[Math.round(10 * gk(gap[0]))]}次成功；差 2 到 3 秒，只剩${ZHN[Math.round(10 * gk(gap[2]))]}次。」`, "但書：每組只有 30 多次，是描述過去，不是保證；差距超過 3 秒的沒有算。"],
 ].map(([s, b]) => `<div class="quote"><div class="say">${s}</div><div class="but">${b}</div></div>`).join("");
 
 // 章節列：標出目前這一段＝最後一個「開頭已捲過畫面上方 35%」的段落（第 3 段有兩個區塊，都算第 3 段）

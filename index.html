@@ -458,9 +458,9 @@ footer p{max-width:none}
   <ul class="finish" id="finish"></ul>
   <h3>影片腳本：三句話，和一定要加的但書</h3>
   <div class="quotes">
-    <div class="quote"><div class="top">重點 1　輪胎<a href="#c3">看第 3 章</a></div><p class="say">「軟胎每圈只多掉一點點，但跑 20 圈，會疊成幾秒的差距。」</p><p class="but">但書：只看天氣乾的比賽；同一站裡每圈只差約 <span class="n" id="shQuote"></span> 秒，統計上還不確定。</p></div>
-    <div class="quote"><div class="top">重點 2　提前進站<a href="#c4">看第 4 章</a></div><p class="say">「提前進站搶位，大約每兩次成功一次。」</p><p class="but">但書：只算進站前差 3 秒內、沒有安全車的情況。</p></div>
-    <div class="quote"><div class="top">重點 3　差距<a href="#gapChart">看差距圖</a></div><p class="say">「差 1 秒內，十次有八次成功；差 2 到 3 秒，只剩兩次。」</p><p class="but">但書：每組只有 30 多次，是描述過去，不是保證。</p></div>
+    <div class="quote"><div class="top">重點 1　輪胎<a href="#c3">看第 3 章</a></div><p class="say">「軟胎看起來掉得比硬胎快一點，但差多少，兩季的資料還說不準。」</p><p class="but">但書：只看天氣乾的比賽。同一站裡每圈約多掉 <span class="n" id="shQuote"></span> 秒，但可能範圍包含 0，也可能其實沒差；換成更嚴的選比賽規則，才分得出軟胎比較快。</p></div>
+    <div class="quote"><div class="top">重點 2　提前進站<a href="#c4">看第 4 章</a></div><p class="say">「提前進站搶位，大約每兩次成功一次。」</p><p class="but">但書：只算進站前差 3 秒內、沒有安全車的情況。同樣情況下，晚進站或不進站只有約 <span class="n" id="baseQuote"></span> 成能跑到前面<a href="#baseChart">（看比較）</a>；但這不是因果證明，車隊通常是有把握才提前進站。</p></div>
+    <div class="quote"><div class="top">重點 3　差距<a href="#gapChart">看差距圖</a></div><p class="say">「差 1 秒內，十次有八次成功；差 2 到 3 秒，只剩兩次。」</p><p class="but">但書：每組只有 30 多次，是描述過去，不是保證；差距超過 3 秒的情況沒有算進來。</p></div>
   </div>
 </section>
 
@@ -758,6 +758,7 @@ $("baseSentence").innerHTML = `「大約一半」聽起來普通，但要跟其�
   + `晚進站只有 <span class="n">${pct(baseOc.success_rate, 0)}</span>，都不進站、靠自己超車是 <span class="n">${pct(baseNoPit.success_rate, 0)}</span>。先進站大約是其他做法的 ${Math.round(baseUc.success_rate / Math.max(baseOc.success_rate, baseNoPit.success_rate))} 倍。`;
 $("baseWhy").innerHTML = `<b>要小心的地方：</b>這是過去比賽的描述，<b>不是因果證明</b>。車隊通常是覺得會成功才提前進站，所以先進站的比率可能被高估。`
   + `「都不進站」的 ${baseNoPit.n.toLocaleString("en-US")} 次裡，很多是同一對車手的連續追逐，彼此不獨立；改看 ${baseNoPitLo.laps_median} 圈或 ${baseNoPitHi.laps_median} 圈，比率是 ${pct(baseNoPitLo.success_rate, 0)} 和 ${pct(baseNoPitHi.success_rate, 0)}，先進站一樣明顯比較高。`;
+$("baseQuote").textContent = Math.round(10 * Math.max(baseOc.success_rate, baseNoPit.success_rate));
 console.assert(baseUc.n === K.n_undercut_attempts, "比較基準的 undercut 次數和主結果不一致");
 $("rankRef").textContent = `虛線＝整體平均 ${pct(AVG)}。只列兩季合併 5 次以上的賽道；分季的數字在下面「展開看各分站成功率」。`;
 const EXCL_ZH = {rain_race: ["雨戰", "有車手換上雨胎的比賽，整場不算"], track_status: ["黃旗、安全車、紅旗", "全場減速或停賽的圈"], pit_in_lap: ["進站圈", "這圈最後開進維修區"],

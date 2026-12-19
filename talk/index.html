@@ -140,6 +140,18 @@ table.mini{border-collapse:collapse;width:100%;font-size:16px}
 [data-tip]{cursor:help}
 .bars .row.few{opacity:.5}
 .why{margin:6px 0 0;padding-left:1.4em}.why li{margin:8px 0;line-height:1.6}
+/* 兩季比較（啞鈴圖：空心＝2024，實心＝2025） */
+.dumb .row{display:grid;grid-template-columns:140px 1fr 150px;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--rule)}
+.dumb .row.tot{border-top:0;border-bottom:2px solid var(--rule);font-weight:700;padding-bottom:9px}
+.dumb .nm{font-size:15px;line-height:1.3}.dumb .vv{font-size:13.5px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.dumb .tr{position:relative;height:20px;margin:0 8px;background:linear-gradient(90deg,transparent calc(50% - .5px),#e3e5ea calc(50% - .5px),#e3e5ea calc(50% + .5px),transparent calc(50% + .5px))}
+.dumb .ln{position:absolute;top:9px;height:2px;background:#cbbbe6}
+.dumb .avg{position:absolute;top:0;bottom:0;border-left:2px dashed #8a8f99}
+.dumb .dt{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--purple);background:#fff;box-sizing:border-box}
+.dumb .dt.y25{background:var(--purple)}.dumb .dt.few{opacity:.45}
+.dumb .ax{display:grid;grid-template-columns:140px 1fr 150px;gap:10px;font-size:12.5px;color:var(--sub)}.dumb .ax span{display:flex;justify-content:space-between;margin:0 8px}
+.dumb .lg{font-size:14px;color:var(--sub);margin:4px 0 8px}.dumb .lg i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--purple);vertical-align:-1px;margin:0 4px 0 10px}.dumb .lg i.f{background:var(--purple)}
+@media (max-width:760px){.dumb .row,.dumb .ax{grid-template-columns:1fr 110px}.dumb .row .tr,.dumb .ax span{grid-column:1 / -1;grid-row:2}.dumb .ax b{display:none}}
 /* 自己查數據 */
 .picker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px}
 .picker .toggle{margin-top:0}
@@ -233,6 +245,7 @@ footer a{color:#fff}
   </div>
   <div class="panel" style="margin-top:14px"><h3>為什麼會這樣？（用我們的資料拆解，不是因果證明）</h3><ol class="why" id="ucWhy"></ol>
     <details><summary>看 8 站：成功次數、換新胎追回幾秒、輪胎每圈慢幾秒</summary><div class="body"><table class="mini" id="ucWhyT"></table></div></details></div>
+  <details><summary>兩季比較：全部分站 2024 和 2025 的成功率</summary><div class="body"><div class="dumb" id="seasons"></div><p class="small" id="seasonsNote" style="font-size:14px;margin-top:8px"></p></div></details>
 </div></section>
 
 <section class="part" id="p5"><div class="in">
@@ -439,7 +452,25 @@ $("ucWhy").innerHTML = [
   `<b>新胎能追回的時間有限。</b>後車換上新胎，到前車出站那一圈，平均（中位數）追回 <b class="n">${ucG.toFixed(1)} 秒</b>（${D.uc.length} 次）。落後不到這個秒數常常追得過；落後 2–3 秒，就很少追得回來。`,
   `<b>所以大約一半。</b>嘗試的差距在 0–3 秒之間，${ucG.toFixed(1)} 秒剛好在中間：差距比它小的 ${ucLo.length} 次，成功 ${pct(ucRate(ucLo))}；比它大的 ${ucHi.length} 次，只成功 ${pct(ucRate(ucHi))}。兩組加起來大約一半。`,
   ucWhy3].map(t => `<li>${t}</li>`).join("");
+
+// 兩季比較：每條賽道 2024、2025 各自的成功次數（由 undercut.csv 算）
+function drawSeasons(el, noteEl) {
+  const T = D.uc.reduce((m, x) => { const ev = evName(x.season, x.round); for (const key of [ev, "全部分站"]) { const r = m[key] ||= {event: key, 2024: {n: 0, k: 0}, 2025: {n: 0, k: 0}}; r[x.season].n++; r[x.season].k += x.success ? 1 : 0; } return m; }, {});
+  const tot = T["全部分站"]; delete T["全部分站"];
+  const rows = [tot, ...Object.values(T).sort((a, b) => (b[2024].n + b[2025].n) - (a[2024].n + a[2025].n) || (b[2025].n - a[2025].n))];
+  const p = o => o.n ? o.k / o.n : null, fr = o => o.n ? `${o.k}／${o.n}` : "—";
+  el.innerHTML = `<div class="lg">每列一條賽道<i></i>2024<i class="f"></i>2025　虛線＝整體平均；淡色＝那一季少於 5 次</div><div class="ax"><b></b><span><em>0%</em><em>50%</em><em>100%</em></span><b></b></div>` + rows.map(r => {
+    const a = p(r[2024]), b = p(r[2025]), nm = r === tot ? "全部分站" : short(r.event), xs = [a, b].filter(v => v != null);
+    const dot = (v, o, c) => v == null ? "" : `<span class="dt ${c}${r !== tot && o.n < 5 ? " few" : ""}" style="left:${100 * v}%"></span>`;
+    return `<div class="row${r === tot ? " tot" : ""}" tabindex="0" data-tip="${nm}\n2024：${fr(r[2024])}${a == null ? "（沒有嘗試）" : `（${pct(a)}）`}\n2025：${fr(r[2025])}${b == null ? "（沒有嘗試）" : `（${pct(b)}）`}"><span class="nm">${nm}</span>
+      <span class="tr"><span class="avg" style="left:${100 * AVG}%"></span>${xs.length === 2 ? `<span class="ln" style="left:${100 * Math.min(a, b)}%;width:${100 * Math.abs(a - b)}%"></span>` : ""}${dot(a, r[2024], "y24")}${dot(b, r[2025], "y25")}</span>
+      <span class="vv">${fr(r[2024])}・${fr(r[2025])}</span></div>`; }).join("");
+  const both = rows.slice(1).filter(r => r[2024].n && r[2025].n).length;
+  noteEl.innerHTML = `<b>全部分站加起來，兩季幾乎一樣：</b>2024 是 ${fr(tot[2024])}（${pct(p(tot[2024]))}），2025 是 ${fr(tot[2025])}（${pct(p(tot[2025]))}）。共 ${rows.length - 1} 條賽道有嘗試，兩季都有的 ${both} 條。單一站每季只有 0–${Math.max(...rows.slice(1).flatMap(r => [r[2024].n, r[2025].n]))} 次，兩個點離很遠，多半也只是差一兩次成功；只有一季有嘗試的站只會有一個點。右邊數字是「2024 成功／嘗試・2025 成功／嘗試」。`;
+  console.assert(tot[2024].n + tot[2025].n === D.key.n_undercut_attempts, "兩季比較總次數不對");
+}
 $("ucWhyT").innerHTML = ucWhyTable;
+drawSeasons($("seasons"), $("seasonsNote"));
 function drawBars(s) {
   const few = $("evFew").checked;
   if (s === "all") {  // 兩季合併：一條賽道一列

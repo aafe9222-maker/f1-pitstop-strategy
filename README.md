@@ -47,9 +47,9 @@ python run_all.py
 
 | 指令 | 用途 | 預計耗時 |
 |---|---|---|
-| `python run_all.py` | 完整流程 | 第一次 ＿＿ 分鐘（下載），之後 ＿＿ 分鐘 |
-| `python run_all.py --quick` | 只跑一站（2024 第 1 站） | ＿＿ 分鐘 |
-| `python run_all.py --from-cache` | 不連網，只用快取 | ＿＿ 分鐘 |
+| `python run_all.py` | 完整流程 | 第一次約 17 分鐘（下載，總檢查 2026-12-19 實測 1,034 秒），之後讀快取約 1 分鐘 |
+| `python run_all.py --quick` | 只跑一站（2024 第 1 站） | 不到 1 分鐘（有快取時約 4 秒） |
+| `python run_all.py --from-cache` | 不連網，只用快取 | 約 1 分鐘（實測 22–52 秒） |
 | `python run_all.py --only clean degradation` | 只重跑部分步驟 | |
 
 ## 預期輸出（關鍵數字）

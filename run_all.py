@@ -10,10 +10,10 @@ from __future__ import annotations
 import argparse
 import time
 
-from src import s01_fetch, s01_fetch_openf1, s02_clean, s03_degradation, s04_undercut, s05_figures, s06_check_outputs, s07_sensitivity
+from src import s01_fetch, s01_fetch_openf1, s02_clean, s03_degradation, s04_undercut, s05_figures, s06_check_outputs, s07_sensitivity, s08_undercut_baseline
 from src.common import get_logger, load_config, set_seed
 
-STEPS = ["fetch", "clean", "degradation", "undercut", "sensitivity", "figures", "check"]
+STEPS = ["fetch", "clean", "degradation", "undercut", "baseline", "sensitivity", "figures", "check"]
 
 
 def main() -> None:
@@ -39,6 +39,8 @@ def main() -> None:
         s03_degradation.main(cfg)
     if "undercut" in steps:
         s04_undercut.main(cfg)
+    if "baseline" in steps:
+        s08_undercut_baseline.main(cfg)
     if "sensitivity" in steps:
         s07_sensitivity.main(cfg)
     if "figures" in steps:

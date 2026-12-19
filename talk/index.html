@@ -468,11 +468,11 @@ $("evFew").addEventListener("change", () => drawBars(evS));
 
 // 5 檢查
 $("checks").innerHTML = [
-  "抽 10 圈和 FIA 官方逐圈計時比對：10 圈全部一致",
-  `另一個 AI 沒看程式、自己重寫：衰退 ${D.deg.length} 組、提前進站 ${K.n_undercut_attempts} 次，結果完全一樣`,
-  "另一個 AI 審查排除規則：找到 1 個錯誤（虛擬安全車直接轉安全車），已修正",
-  "公式手算一次：一段輪胎的衰退、一個可能範圍，和程式一樣",
-].map(t => `<li><div>${t}<span class="who">AI 查，人工未複核</span></div></li>`).join("");
+  ["抽 10 圈和 FIA 官方逐圈計時比對：10 圈全部一致", "AI 查 10 圈，人工抽 3 圈複核一致"],
+  [`另一個 AI 沒看程式、自己重寫：衰退 ${D.deg.length} 組、提前進站 ${K.n_undercut_attempts} 次，結果完全一樣`, "AI 查"],
+  ["另一個 AI 審查排除規則：找到 1 個錯誤（虛擬安全車直接轉安全車），已修正", "AI 查，人工未複核"],
+  ["公式手算一次：一段輪胎的衰退、一個可能範圍，和程式一樣", "人工用計算機重算，一致"],
+].map(([t, who]) => `<li><div>${t}<span class="who">${who}</span></div></li>`).join("");
 
 // 5 換規則
 const SENS_ZH = {baseline: "我們的規則", rain_any_rainfall: "只要比賽中下過雨，整場就不算", rain_none: "下雨的比賽也全部算進來", keep_yellow: "黃旗的圈也算進來",

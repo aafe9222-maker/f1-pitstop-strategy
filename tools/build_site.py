@@ -30,6 +30,7 @@ def main() -> None:
         "curve": recs("degradation_curve.csv"),
         "ucEvent": recs("undercut_by_event.csv"),
         "ucGap": recs("undercut_by_gap.csv"),
+        "ucBase": recs("undercut_baseline.csv"),
         "uc": recs("undercut.csv", ["season", "round", "attacker", "defender", "attacker_pit_lap", "defender_pit_lap", "gap_before_s", "gap_after_s", "success"]),
         "sens": recs("sensitivity.csv"),
         "excl": recs("exclusion_summary.csv"),
@@ -38,6 +39,7 @@ def main() -> None:
     assert sum(e["n_laps"] for e in data["events"]) == data["key"]["n_laps_raw"]
     assert sum(e["n_undercut"] for e in data["events"]) == data["key"]["n_undercut_attempts"]
     assert len(data["uc"]) == data["key"]["n_undercut_attempts"]
+    assert next(r["n"] for r in data["ucBase"] if r["scenario"] == "undercut" and r["gap_group"] == "全部") == data["key"]["n_undercut_attempts"]
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     for page in (ROOT / "index.html", ROOT / "talk" / "index.html"):  # 成果網頁、10 分鐘報告頁
         html = page.read_text(encoding="utf-8")

@@ -484,11 +484,14 @@ $("quotes").innerHTML = [
   [`「差 1 秒內，十次有${ZHN[Math.round(10 * gk(gap[0]))]}次成功；差 2 到 3 秒，只剩${ZHN[Math.round(10 * gk(gap[2]))]}次。」`, "但書：每組只有 30 多次，是描述過去，不是保證。"],
 ].map(([s, b]) => `<div class="quote"><div class="say">${s}</div><div class="but">${b}</div></div>`).join("");
 
-// 章節列：標出目前這一段
-const links = [...document.querySelectorAll(".top a")];
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-  const id = e.target.id.replace(/b$/, ""); links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); }), {rootMargin: "-45% 0px -50% 0px"});
-document.querySelectorAll(".part").forEach(s => io.observe(s));
+// 章節列：標出目前這一段＝最後一個「開頭已捲過畫面上方 35%」的段落（第 3 段有兩個區塊，都算第 3 段）
+const links = [...document.querySelectorAll(".top a")], secs = [...document.querySelectorAll(".part")];
+function markNav() {
+  const y = innerHeight * 0.35; let cur = "";
+  secs.forEach(sec => { if (sec.getBoundingClientRect().top <= y) cur = sec.id.replace(/b$/, ""); });
+  links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+}
+addEventListener("scroll", markNav, {passive: true}); addEventListener("resize", markNav); markNav();
 </script>
 </body>
 </html>

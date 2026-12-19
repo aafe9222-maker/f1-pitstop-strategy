@@ -459,7 +459,7 @@ footer p{max-width:none}
   <h3>影片腳本：三句話，和一定要加的但書</h3>
   <div class="quotes">
     <div class="quote"><div class="top">重點 1　輪胎<a href="#c3">看第 3 章</a></div><p class="say">「軟胎看起來掉得比硬胎快一點，但差多少，兩季的資料還說不準。」</p><p class="but">但書：只看天氣乾的比賽。同一站裡每圈約多掉 <span class="n" id="shQuote"></span> 秒，但可能範圍包含 0，也可能其實沒差；換成更嚴的選比賽規則，才分得出軟胎比較快。</p></div>
-    <div class="quote"><div class="top">重點 2　提前進站<a href="#c4">看第 4 章</a></div><p class="say">「提前進站搶位，大約每兩次成功一次。」</p><p class="but">但書：只算進站前差 3 秒內、沒有安全車的情況。同樣情況下，晚進站或不進站只有約 <span class="n" id="baseQuote"></span> 成能跑到前面<a href="#baseChart">（看比較）</a>；但這不是因果證明，車隊通常是有把握才提前進站。</p></div>
+    <div class="quote"><div class="top">重點 2　提前進站<a href="#c4">看第 4 章</a></div><p class="say">「提前進站搶位，大約每兩次成功一次。」</p><p class="but">但書：只算進站前差 3 秒內、沒有安全車的情況<span id="q2circ"></span>。同樣情況下，晚進站或不進站只有約 <span class="n" id="baseQuote"></span> 成能跑到前面<a href="#baseChart">（看比較）</a>；但這不是因果證明，車隊通常是有把握才提前進站。</p></div>
     <div class="quote"><div class="top">重點 3　差距<a href="#gapChart">看差距圖</a></div><p class="say">「差 1 秒內，十次有八次成功；差 2 到 3 秒，只剩兩次。」</p><p class="but">但書：每組只有 30 多次，是描述過去，不是保證；差距超過 3 秒的情況沒有算進來。</p></div>
   </div>
 </section>
@@ -577,7 +577,7 @@ const circBy = c => Object.entries(c.by).map(([s, n]) => `${s} 年 ${n} 次`).jo
 console.assert(CIRC.reduce((a, c) => a + c.n, 0) === D.key.n_undercut_attempts, "賽道合併後總次數不對");
 const circNote = `合併兩季同一條賽道，5 次以上有 ${circBig.length} 站。可能範圍整段低於平均的只有${circSureLo.map(c => short(c.event)).join("、") || "（沒有）"}${circSureHi.length ? `，整段高於平均的是${circSureHi.map(c => short(c.event)).join("、")}` : "，沒有一站整段高於平均"}；其他站都跨過平均線，還分不出高低。`;
 $("answers").innerHTML = [
-  ["#c3", "輪胎掉多快？", `軟胎掉得稍快，但每圈只比硬胎多掉約 ${shTxt} 秒`],
+  ["#c3", "輪胎掉多快？", `軟胎看起來掉得快一點，跑 20 圈約多 ${[...new Set(sh.map(r => fmt(LAPSUM * r.median_diff_s_per_lap, 0)))].sort().join("–")} 秒，但統計上還說不準`],
   ["#c4", "提前進站搶位有用嗎？", `${K.n_undercut_attempts} 次裡成功 ${kSucc} 次，大約一半`],
   ["#rankChart", "哪些分站比較高？", `${circTop.map(c => short(c.event)).join("、")}看起來較高，但還不確定；${circSureLo.map(c => short(c.event)).join("、")}確定較低（${circSureLo.map(c => `${c.n} 次成功 ${c.k} 次`).join("、")}）`],
   ["#gapChart", "什麼時候最有用？", `差 1 秒內，十次有 ${Math.round(10 * gk(gap[0]))} 次成功；差 2–3 秒，剩 ${Math.round(10 * gk(gap[2]))} 次`],
@@ -720,7 +720,7 @@ const ucEv = D.ucEvent.filter(r => r.season !== "全部" && !r.small_sample).sor
 console.assert(Math.abs(ucRate(D.uc) - D.key.undercut_success_rate) < 1e-3, "追回秒數拆解和成功率對不上");
 const ucWhyTable = `<tr><th>分站</th><th>成功</th><th>換新胎追回（中位數）</th><th>軟胎每圈</th><th>中性胎每圈</th><th>硬胎每圈</th></tr>` + ucEv.map(({r, g, S, M, H}) =>
   `<tr><td>${r.season} ${short(r.event)}</td><td class="n">${Math.round(r.success_rate * r.n_attempts)}／${r.n_attempts}</td><td class="n">${g.toFixed(1)} 秒</td><td class="n">${ucS(S)}</td><td class="n">${ucS(M)}</td><td class="n">${ucS(H)}</td></tr>`).join("");
-const ucWhy3 = `<b>分站差別很可能和「那站輪胎掉多快」有關。</b>巴林兩年用到的胎都越跑越慢，舊胎掉得兇，換新胎追回最多，成功率也最高；日本 2025 三種胎都越跑越快，換新胎沒什麼好處，成功率只有 2 成。但不是每站都這樣：2024 奧地利中性胎、硬胎也會變慢，卻一次都沒成功；2024 拉斯維加斯硬胎越跑越快，卻成功過半。每站只有 5–9 次，只能說「很可能有關」，不能排名。各站數字見下表；「每圈」沒扣燃油，偏低；「—」是那站沒用這種胎、資料太少，或雨戰整場不算。`;
+const ucWhy3 = `<b>分站差別很可能和「那站輪胎掉多快」有關。</b>舊胎掉得兇的站，換新胎追回比較多，提前進站比較容易成功（巴林就是這樣，見下一段）；日本 2025 三種胎都越跑越快，換新胎沒什麼好處，成功率只有 2 成。但有例外：2024 奧地利中性胎、硬胎也會變慢，卻一次都沒成功；2024 拉斯維加斯硬胎越跑越快，卻成功過半。每站只有 5–9 次，只能說「很可能有關」。各站數字見下表；「每圈」沒扣燃油，偏低；「—」是那站沒用這種胎、資料太少，或雨戰整場不算。`;
 
 // 巴林為什麼兩年都偏高：輪胎衰退排名、換新胎追回秒數、進站次數（資料拆解，不是因果證明）
 const BAH = "Bahrain Grand Prix", ucMedOr = a => a.length ? ucMed(a) : null;
@@ -734,6 +734,7 @@ const seaTot = s => { const u = D.uc.filter(x => s === "all" || x.season == s), 
 $("gapWhy").innerHTML += `<br><b>用數字拆開看：</b>後車換上新胎，到前車出站那一圈，平均（中位數）追回 ${ucG.toFixed(1)} 秒（${D.uc.length} 次）。差距比它小的 ${ucLo.length} 次，成功 ${pct(ucRate(ucLo), 0)}；比它大的 ${ucHi.length} 次，只成功 ${pct(ucRate(ucHi), 0)}。${ucG.toFixed(1)} 秒剛好落在 0–3 秒中間，這就是整體成功率大約一半的原因。（用我們的資料拆解，不是因果證明）`;
 $("eventWhy").innerHTML = ucWhy3;
 $("bahWhy").innerHTML = bahWhy;
+$("q2circ").textContent = `；分站之間，${circTop.map(c => short(c.event)).join("、")}看起來較高，但還不確定`;
 $("ucWhyT").innerHTML = ucWhyTable;
 $("eventSentence").innerHTML = `<b>回答子問題：${circTop.map(c => short(c.event)).join("、")}看起來較高，但還不確定；${circSureLo.map(c => short(c.event)).join("、")}確定較低。</b>同一條賽道把 2024、2025 加起來，次數比較多。成功率較高的是${circTopTxt}，但可能範圍都包含平均，所以還不能說確定比較高；${circLoTxt}，可能範圍整段低於平均。其他站都分不出高低。單看一季，每站最多只有 ${maxUc} 次，多一兩次成功就差很多，所以不排名。`;
 const kOf = r => Math.round(r.success_rate * r.n_attempts);

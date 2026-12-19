@@ -434,7 +434,7 @@ const ucEv = D.ucEvent.filter(r => r.season !== "全部" && !r.small_sample).sor
 console.assert(Math.abs(ucRate(D.uc) - D.key.undercut_success_rate) < 1e-3, "追回秒數拆解和成功率對不上");
 const ucWhyTable = `<tr><th>分站</th><th>成功</th><th>換新胎追回（中位數）</th><th>軟胎每圈</th><th>中性胎每圈</th><th>硬胎每圈</th></tr>` + ucEv.map(({r, g, S, M, H}) =>
   `<tr><td>${r.season} ${short(r.event)}</td><td class="n">${Math.round(r.success_rate * r.n_attempts)}／${r.n_attempts}</td><td class="n">${g.toFixed(1)} 秒</td><td class="n">${ucS(S)}</td><td class="n">${ucS(M)}</td><td class="n">${ucS(H)}</td></tr>`).join("");
-const ucWhy3 = `<b>分站差別很可能和「那站輪胎掉多快」有關。</b>巴林兩年用到的胎都越跑越慢，舊胎掉得兇，換新胎追回最多，成功率也最高；日本 2025 三種胎都越跑越快，換新胎沒什麼好處，成功率只有 2 成。但不是每站都這樣：2024 奧地利中性胎、硬胎也會變慢，卻一次都沒成功；2024 拉斯維加斯硬胎越跑越快，卻成功過半。每站只有 5–9 次，只能說「很可能有關」，不能排名。各站數字見下表；「每圈」沒扣燃油，偏低；「—」是那站沒用這種胎、資料太少，或雨戰整場不算。`;
+const ucWhy3 = `<b>分站差別很可能和「那站輪胎掉多快」有關。</b>舊胎掉得兇的站，換新胎追回比較多，提前進站比較容易成功（巴林就是這樣，見下一點）；日本 2025 三種胎都越跑越快，換新胎沒什麼好處，成功率只有 2 成。但有例外：2024 奧地利中性胎、硬胎也會變慢，卻一次都沒成功；2024 拉斯維加斯硬胎越跑越快，卻成功過半。每站只有 5–9 次，只能說「很可能有關」。各站數字見下表；「每圈」沒扣燃油，偏低；「—」是那站沒用這種胎、資料太少，或雨戰整場不算。`;
 
 // 巴林為什麼兩年都偏高：輪胎衰退排名、換新胎追回秒數、進站次數（資料拆解，不是因果證明）
 const BAH = "Bahrain Grand Prix", ucMedOr = a => a.length ? ucMed(a) : null;
@@ -536,7 +536,7 @@ $("bars").addEventListener("click", ev => { const r = ev.target.closest(".row[da
 // 6 三句話
 $("quotes").innerHTML = [
   ["「軟胎看起來掉得比硬胎快一點，但差多少，兩季的資料還說不準。」", "但書：只看天氣乾的比賽；可能範圍包含 0，也可能其實沒差。"],
-  ["「提前進站搶位，大約每兩次成功一次。」", `但書：只算進站前差 3 秒內、沒有安全車的情況。同樣情況下，晚進站或不進站只有約${ZHN[Math.round(10 * Math.max(...D.ucBase.filter(r => ["overcut", "no_pit"].includes(r.scenario) && r.gap_group === "全部").map(r => r.success_rate)))]}成能跑到前面；但這不是因果證明。`],
+  ["「提前進站搶位，大約每兩次成功一次。」", `但書：只算進站前差 3 秒內、沒有安全車的情況；分站之間，${circTop.map(c => short(c.event)).join("、")}看起來較高，但還不確定。同樣情況下，晚進站或不進站只有約${ZHN[Math.round(10 * Math.max(...D.ucBase.filter(r => ["overcut", "no_pit"].includes(r.scenario) && r.gap_group === "全部").map(r => r.success_rate)))]}成能跑到前面；但這不是因果證明。`],
   [`「差 1 秒內，十次有${ZHN[Math.round(10 * gk(gap[0]))]}次成功；差 2 到 3 秒，只剩${ZHN[Math.round(10 * gk(gap[2]))]}次。」`, "但書：每組只有 30 多次，是描述過去，不是保證；差距超過 3 秒的沒有算。"],
 ].map(([s, b]) => `<div class="quote"><div class="say">${s}</div><div class="but">${b}</div></div>`).join("");
 

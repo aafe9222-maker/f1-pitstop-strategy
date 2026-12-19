@@ -74,6 +74,8 @@ python run_all.py
 |---|---|---|---|---|
 | 2026-12-13 | 快取（`--from-cache`），AI 執行 | 22 秒 | 0 | 基準版 |
 | 2026-12-16 | 快取（`--from-cache`），AI 執行 | 39 秒 | 0 | 相同 |
+| 2026-12-19 | 從零下載（加了比較基準 s08 之後），總檢查用 AI 執行 | 1,034 秒 | 0 | 相同（原本所有 outputs 都沒變） |
+| 2026-12-19 | 快取（`--from-cache`），合併 PR #2 後 AI 執行 | 52 秒 | 0 | 相同 |
 
 ## 專案結構
 
@@ -87,6 +89,8 @@ python run_all.py
 │   ├── s02_clean.py      排除規則（A）
 │   ├── s03_degradation.py 衰退斜率（B）
 │   ├── s04_undercut.py   undercut 分析（B）
+│   ├── s08_undercut_baseline.py undercut 比較基準：晚進站、都不進站（總檢查）
+│   ├── s07_sensitivity.py 敏感度分析：換規則重跑
 │   ├── s05_figures.py    圖表（B）
 │   └── s06_check_outputs.py 關鍵數字（A）
 ├── data/                 下載方式見 data/README.md（資料不進 git）

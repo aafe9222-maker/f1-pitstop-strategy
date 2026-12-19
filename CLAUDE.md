@@ -32,8 +32,9 @@ PowerShell 中文亂碼時先執行 `$env:PYTHONUTF8 = "1"`。
 
 ## 流程（`run_all.py` 依序執行）
 
-`s01_fetch_openf1` → `s02_clean` → `s03_degradation` → `s04_undercut` → `s07_sensitivity` → `s05_figures` → `s06_check_outputs`
+`s01_fetch_openf1` → `s02_clean` → `s03_degradation` → `s04_undercut` → `s08_undercut_baseline` → `s07_sensitivity` → `s05_figures` → `s06_check_outputs`
 
+- `s08_undercut_baseline` 是 undercut 的比較基準（晚進站、都不進站），只讀 `s04` 的結果，不改它
 - 設定全部在 `config.yaml`；隨機性一律用 `seed: 42`
 - 下載只透過 `s01_fetch_openf1.py`，保留四件必做事：節流、重試、快取、紀錄。不另外爬 F1 官網，不用需要付費帳號的資料
 - `checks/independent_check.py` 是另一個 Subagent 沒看過 `src/` 獨立寫的。**不要**為了讓它和主程式一致而改它；不一致時先查資料，判斷哪一邊錯

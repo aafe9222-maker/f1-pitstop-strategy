@@ -66,7 +66,7 @@
 | `index.html` | 成果網頁（GitHub Pages），單一檔案、資料內嵌，由 `tools/build_site.py` 從 `outputs/` 產生 |
 | `talk/index.html` | 10 分鐘報告版網頁，同一份資料，只放結果；講稿在 `docs/10分鐘講稿.md` |
 | `outputs/key_numbers.json` | 關鍵數字，重跑後比對用 |
-| `outputs/tables/` | 衰退斜率、衰退曲線、軟中硬配對差、undercut 明細與分站表、undercut 比較基準、排除統計、敏感度分析 |
+| `outputs/tables/` | 衰退斜率、衰退曲線、軟中硬配對差、undercut 明細與分站表、undercut 比較基準、排除統計、三種胎使用量、敏感度分析 |
 | `outputs/figures/` | 衰退曲線、衰退斜率、排除原因、分站 undercut 成功率 |
 | `checks/` | 獨立撰寫的第二套程式與比對結果、10 圈官方核對、人工複核紀錄 |
 | `docs/01`～`07` | 課程文件 |

@@ -69,6 +69,32 @@ def apply_rules(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     return df
 
 
+def compound_usage(out: pd.DataFrame) -> pd.DataFrame:
+    """乾地比賽（整場沒有被標成雨戰）裡，三種胎各用了多少：圈數占比、每套跑幾圈、開賽和最後一段用哪種。
+    算的是「用了多少」，所以不管這圈有沒有被排除，所有乾地胎的圈都算。"""
+    race = [out["season"], out["round"]]
+    wet = out["exclude_reason"].eq("rain_race").groupby(race).transform("any")
+    d = out[~wet & out["compound"].isin(DRY_COMPOUNDS)]
+    st = (d.groupby(["season", "round", "driver", "stint"])
+          .agg(compound=("compound", "first"), laps=("lap_number", "size"), first_lap=("lap_number", "min")).reset_index())
+    last = st.sort_values("first_lap").groupby(["season", "round", "driver"]).tail(1)
+    rows = []
+    for season, g in [*st.groupby("season"), ("兩季", st)]:
+        gl = last[last["season"] == season] if season != "兩季" else last
+        starts = g[g["first_lap"] == 1]
+        n_races = g.groupby(["season", "round"]).ngroups
+        for c in DRY_COMPOUNDS:
+            x = g[g["compound"] == c]
+            rows.append({"season": season, "compound": c, "n_races": n_races, "n_stints": len(x), "n_laps": int(x["laps"].sum()),
+                         "lap_share": x["laps"].sum() / g["laps"].sum(), "median_stint_laps": float(x["laps"].median()),
+                         "start_share": (starts["compound"] == c).mean(), "last_stint_share": (gl["compound"] == c).mean(),
+                         "races_used_share": x.groupby(["season", "round"]).ngroups / n_races})
+    res = pd.DataFrame(rows)
+    for _, g in res.groupby("season"):  # 三種胎的占比加起來要是 1
+        assert abs(g["lap_share"].sum() - 1) < 1e-9 and abs(g["start_share"].sum() - 1) < 1e-9, "輪胎使用占比加總不是 1"
+    return res
+
+
 def main(cfg: dict) -> pd.DataFrame:
     raw = pd.read_csv(PATHS.laps_raw, dtype={"track_status": str})
     check_columns(raw, LAPS_RAW_COLUMNS, "laps_raw")
@@ -82,6 +108,7 @@ def main(cfg: dict) -> pd.DataFrame:
                .rename_axis("reason").reset_index(name="n_laps"))
     summary["description"] = summary["reason"].map(RULES).fillna("保留")
     summary.to_csv(PATHS.exclusion_summary, index=False)
+    compound_usage(out).to_csv(PATHS.tables / "compound_usage.csv", index=False)
     log.info("共 %d 圈，保留 %d 圈（%.1f%%）", len(out), out["keep"].sum(), 100 * out["keep"].mean())
     for _, r in summary.iterrows():
         log.info("  %-18s %6d  %s", r["reason"], r["n_laps"], r["description"])

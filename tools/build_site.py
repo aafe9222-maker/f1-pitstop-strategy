@@ -31,6 +31,7 @@ def main() -> None:
         "ucEvent": recs("undercut_by_event.csv"),
         "ucGap": recs("undercut_by_gap.csv"),
         "ucBase": recs("undercut_baseline.csv"),
+        "usage": recs("compound_usage.csv"),
         "uc": recs("undercut.csv", ["season", "round", "attacker", "defender", "attacker_pit_lap", "defender_pit_lap", "gap_before_s", "gap_after_s", "success"]),
         "sens": recs("sensitivity.csv"),
         "excl": recs("exclusion_summary.csv"),

@@ -227,7 +227,6 @@ td.r{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;w
 footer{margin:56px 0 0;padding:22px 0 30px;color:var(--sub);font-size:13.5px}
 footer::before{content:"";display:block;height:16px;margin-bottom:18px;background:conic-gradient(var(--carbon) 25%,#fff 0 50%,var(--carbon) 0 75%,#fff 0) 0 0/16px 16px;border:1px solid var(--carbon)}  /* 方格旗：終點 */
 footer p{max-width:none}
-#useT th,#useT td{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -331,13 +330,11 @@ footer p{max-width:none}
   <h3>放回比賽裡：差這一點，對比賽有什麼影響？</h3>
   <ul class="finish" id="raceImpact"></ul>
 
-  <h3>三種胎各用了多少？軟胎為什麼用得少</h3>
+  <h3>軟胎為什麼用得少？</h3>
   <p id="useSentence"></p>
   <div class="panel">
-    <div class="toggle" role="group" aria-label="賽季" id="useSeason"></div>
     <div class="rank" id="useChart"></div>
-    <div class="tw"><table class="mini" id="useT"></table></div>
-    <p class="how"><b>怎麼讀：</b>只看乾地比賽（有車手換上雨胎的比賽不算），算的是「用了多少」，所以被排除的圈也算進來。長條是每種胎佔全部圈數的比例，從 0 開始。「開賽」和「最後一段」是車手起跑和最後一段用哪種胎的比例。</p>
+    <p class="how">長條是每種胎佔全部圈數的比例（兩季的乾地比賽，從 0 開始）。</p>
   </div>
   <p id="useWhy"></p>
 
@@ -683,24 +680,14 @@ $("pairRef").textContent = Math.round(10 * gk(gap[0]));
     [`短段衝刺`, `<b>所以軟胎是拿來衝刺的。</b>F1 常見的用法：起跑、比賽最後一段、安全車出來後，換上軟胎衝幾圈；長距離交給中性胎和硬胎。換軟胎等於拿「之後掉得快」換「現在跑得快」，<b>什麼時候換，比要不要用更重要</b>。<span class="who">F1 常見做法，不是我們的資料算的</span>`],
   ].map(([n, t]) => `<li><span class="big">${n}</span><div>${t}</div></li>`).join("");
 }
-// 3 輪胎使用量（outputs/tables/compound_usage.csv，s02_clean.py）
-const useRow = (s, c) => D.usage.find(r => String(r.season) === String(s) && r.compound === c);
-function drawUse(s) {
-  rankBars($("useChart"), Object.keys(COMP).map(c => { const r = useRow(s, c); return [COMP[c][1], `${r.n_stints} 套・每套約 ${fmt(r.median_stint_laps, 0)} 圈`, r.lap_share, pct(r.lap_share, 0),
-    `${COMP[c][1]}（${s === "兩季" ? "兩季" : s + " 年"}，${r.n_races} 站乾地比賽）：${r.n_laps.toLocaleString("en-US")} 圈，佔 ${pct(r.lap_share)}`]; }), {max: 1});
-  $("useT").innerHTML = `<tr><th>輪胎</th><th>佔全部圈數</th><th>每套跑幾圈（中位數）</th><th>開賽就用</th><th>最後一段用</th><th>有人用過的比賽</th></tr>` + Object.keys(COMP).map(c => {
-    const r = useRow(s, c); return `<tr><td>${COMP[c][1]}</td><td>${pct(r.lap_share, 0)}</td><td>${fmt(r.median_stint_laps, 0)} 圈</td><td>${pct(r.start_share, 0)}</td><td>${pct(r.last_stint_share, 0)}</td><td>${pct(r.races_used_share, 0)}</td></tr>`; }).join("");
-}
-toggle($("useSeason"), [["兩季", "兩季合併"], ...seasonOpts], "兩季", drawUse);
+// 3 輪胎使用量（outputs/tables/compound_usage.csv，s02_clean.py），只用兩季合併
 {
-  const S = useRow("兩季", "SOFT"), M = useRow("兩季", "MEDIUM"), H = useRow("兩季", "HARD"), s24 = useRow(2024, "SOFT"), s25 = useRow(2025, "SOFT");
-  $("useSentence").innerHTML = `兩季 ${S.n_races} 站乾地比賽裡，<b>軟胎只佔 <span class="n">${pct(S.lap_share, 0)}</span> 的圈數</b>，每套通常只跑 ${fmt(S.median_stint_laps, 0)} 圈；`
-    + `中性胎佔 ${pct(M.lap_share, 0)}、硬胎佔 ${pct(H.lap_share, 0)}。軟胎多半用在頭尾：開賽就用的佔 ${pct(S.start_share, 0)}、最後一段用的佔 ${pct(S.last_stint_share, 0)}；`
-    + `但不是沒人用，${pct(S.races_used_share, 0)} 的比賽至少有一位車手用過。`;
-  $("useWhy").innerHTML = `<b>為什麼用得少？</b>上面「同一站比較」顯示，軟胎在還能正常跑的時候，每圈只比硬胎多掉一點點。所以用得少<b>很可能</b>不是「每圈掉很快」，而是：`
-    + `① 撐不久，跑到某個圈數抓地力會突然掉很多，我們的斜率只看正常的圈，看不到這段；② 多進站一次要多花不少時間，中性胎加硬胎停一次就夠；③ 規則要求乾地比賽至少用兩種配方。`
-    + `這三點是 F1 常見的說法，我們的資料沒有直接證明，<b>不是因果證明</b>。另外 2025 年軟胎用得比較多（${pct(s25.lap_share, 0)}，2024 年 ${pct(s24.lap_share, 0)}），2025 年多了更軟的 C6，兩季不能直接比。`;
-  console.assert(Math.abs(["SOFT", "MEDIUM", "HARD"].reduce((t, c) => t + useRow("兩季", c).lap_share, 0) - 1) < 1e-9, "輪胎圈數占比加總不是 1");
+  const U = c => D.usage.find(r => String(r.season) === "兩季" && r.compound === c), S = U("SOFT");
+  rankBars($("useChart"), Object.keys(COMP).map(c => { const r = U(c); return [COMP[c][1], `每套約 ${fmt(r.median_stint_laps, 0)} 圈`, r.lap_share, pct(r.lap_share, 0),
+    `${COMP[c][1]}：${r.n_laps.toLocaleString("en-US")} 圈，佔 ${pct(r.lap_share)}；每套中位數 ${fmt(r.median_stint_laps, 0)} 圈`]; }), {max: 1});
+  $("useSentence").innerHTML = `軟胎只佔 <span class="n">${pct(S.lap_share, 0)}</span> 的圈數，每套約跑 ${fmt(S.median_stint_laps, 0)} 圈，多半用在開賽或最後一段衝刺。`;
+  $("useWhy").innerHTML = `上面算過，軟胎正常跑的時候，每圈只比硬胎多掉一點點。所以用得少<b>很可能</b>是因為<b>撐不久</b>：跑太久抓地力會突然掉很多，車隊寧可用中性胎、硬胎跑長距離，少進站一次。這是常見說法，不是我們資料證明的。`;
+  console.assert(Math.abs(["SOFT", "MEDIUM", "HARD"].reduce((t, c) => t + U(c).lap_share, 0) - 1) < 1e-9, "輪胎圈數占比加總不是 1");
 }
 function drawStrip(s) {
   const x0 = 60, y0 = 16, y1 = 240, lo = -0.25, hi = 0.25, Y = v => y1 - (y1 - y0) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo);

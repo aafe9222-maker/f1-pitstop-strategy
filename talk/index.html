@@ -216,7 +216,7 @@ footer a{color:#fff}
 
 <section class="part" id="p3b"><div class="in">
   <div class="tag"><span class="pos">3</span>同一站比較：燃油影響相減抵銷</div>
-  <h2>各跑 20 圈，軟胎因為掉得快，總共多花幾秒？</h2>
+  <h2>各跑 20 圈，軟胎因為掉得快，總共慢幾秒？</h2>
   <div class="toggle" role="group" aria-label="賽季" id="pairSeason"></div>
   <div class="panel" id="pairs" style="margin-top:12px"></div>
   <div class="stats3" id="impact"></div>
@@ -289,7 +289,7 @@ footer a{color:#fff}
 const D = JSON.parse(document.getElementById("site-data").textContent);
 const $ = id => document.getElementById(id);
 const fmt = (v, d = 1) => (+v).toFixed(d), pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
-const K = D.key, LAPSUM = 210;  // 各跑 20 圈總共多花 = 每圈多掉 × (1+2+…+20)
+const K = D.key, LAPSUM = 210;  // 各跑 20 圈總共慢 = 每圈多掉 × (1+2+…+20)
 const pair = (s, p) => D.pairs.find(r => r.season == s && r.pair === p);
 const NAME = {SOFT: "軟胎", MEDIUM: "中性胎", HARD: "硬胎"}, COL = {SOFT: "#d7261e", MEDIUM: "#d9a400", HARD: "#5b616d"};
 const ZH = {"Bahrain":"巴林","Saudi Arabian":"沙烏地","Australian":"澳洲","Japanese":"日本","Chinese":"中國","Miami":"邁阿密","Emilia Romagna":"伊莫拉","Monaco":"摩納哥","Canadian":"加拿大","Spanish":"西班牙","Austrian":"奧地利","British":"英國","Hungarian":"匈牙利","Belgian":"比利時","Dutch":"荷蘭","Italian":"義大利","Azerbaijan":"亞塞拜然","Singapore":"新加坡","United States":"美國","Mexico City":"墨西哥","São Paulo":"聖保羅","Las Vegas":"拉斯維加斯","Qatar":"卡達","Abu Dhabi":"阿布達比"};
@@ -395,21 +395,21 @@ function drawCurve(S) {
 }
 toggle($("curveSeason"), seasonOpts, 2025, v => drawCurve(+v));
 
-// 3b 同一站比較：各跑 20 圈總共多花幾秒
+// 3b 同一站比較：各跑 20 圈總共慢幾秒
 {
   const M = 20, P = v => (50 + 50 * Math.max(-M, Math.min(M, v)) / M).toFixed(1) + "%";
   const drawPairs = s => $("pairs").innerHTML = ["SOFT-HARD", "SOFT-MEDIUM", "MEDIUM-HARD"].map(p => {
     const r = pair(s, p), [a, b] = p.split("-"), d = LAPSUM * r.median_diff_s_per_lap, lo = LAPSUM * r.ci_low, hi = LAPSUM * r.ci_high, sure = lo > 0 || hi < 0;
     return `<div class="pr" tabindex="0" data-tip="${s} 年，${NAME[a]}對${NAME[b]}，${r.n_events} 站
 每圈多掉 ${fmt(r.median_diff_s_per_lap, 3)} 秒（可能範圍 ${fmt(r.ci_low, 3)} 到 ${fmt(r.ci_high, 3)}）
-× 210 ＝ 各跑 20 圈總共多花的秒數"><div class="t"><span>${NAME[a]} 對 ${NAME[b]}</span><span class="big n p">${fmt(Math.abs(d))} 秒</span><span style="color:var(--sub)">${d >= 0 ? NAME[a] : NAME[b]}多花（${r.n_events} 站）</span><span class="badge${sure ? " yes" : ""}">${sure ? "分得出來" : "還分不出來"}</span></div>
+× 210 ＝ 各跑 20 圈總共慢的秒數"><div class="t"><span>${NAME[a]} 對 ${NAME[b]}</span><span class="big n p">${fmt(Math.abs(d))} 秒</span><span style="color:var(--sub)">${d >= 0 ? NAME[a] : NAME[b]}慢（${r.n_events} 站）</span><span class="badge${sure ? " yes" : ""}">${sure ? "分得出來" : "還分不出來"}</span></div>
       <div class="range" aria-hidden="true"><span class="track"></span><span class="ci" style="left:${P(lo)};width:calc(${P(hi)} - ${P(lo)})"></span><span class="zero"></span><span class="dot" style="left:${P(d)}"></span></div>
-      <div class="rlab"><span>← ${NAME[b]}多花${lo < 0 ? ` ${fmt(-lo, -lo < 1 ? 1 : 0)} 秒` : ""}</span><span>一樣</span><span>${NAME[a]}多花${hi > 0 ? ` ${fmt(hi, hi < 1 ? 1 : 0)} 秒` : ""} →</span></div></div>`;
+      <div class="rlab"><span>← ${NAME[b]}慢${lo < 0 ? ` ${fmt(-lo, -lo < 1 ? 1 : 0)} 秒` : ""}</span><span>一樣</span><span>${NAME[a]}慢${hi > 0 ? ` ${fmt(hi, hi < 1 ? 1 : 0)} 秒` : ""} →</span></div></div>`;
   }).join("");
   toggle($("pairSeason"), seasonOpts, 2024, v => drawPairs(+v));
   const last = (s, c) => Math.max(...D.curve.filter(r => r.season == s && r.compound === c).map(r => r.laps_on_tyre));
   $("impact").innerHTML = [
-    [`${totTxt} 秒`, `各跑 20 圈，軟胎比硬胎總共多花（照中間值）。差 1 秒內提前進站就有 ${Math.round(10 * gk(gap[0]))} 成勝算，幾秒足以影響名次`],
+    [`${totTxt} 秒`, `各跑 20 圈，軟胎比硬胎總共慢（照中間值）。差 1 秒內提前進站就有 ${Math.round(10 * gk(gap[0]))} 成勝算，幾秒足以影響名次`],
     [`第 ${last(2024, "SOFT")}／${last(2025, "SOFT")} 圈`, `軟胎跑到這裡，車就少到不能畫（硬胎可到第 ${last(2024, "HARD")}／${last(2025, "HARD")} 圈）：車隊很少讓軟胎跑太久`],
     [`短段衝刺`, `軟胎用在起跑、最後一段、安全車後；什麼時候換，比要不要用更重要（F1 常見做法，不是我們算的）`],
   ].map(([v, l]) => `<div class="stat3"><div class="big n">${v}</div><div class="lab">${l}</div></div>`).join("");
@@ -486,8 +486,8 @@ function drawSens() {
   const r = sens[$("sensSel").value], b = sens.baseline;
   $("sensTable").innerHTML = `<tr><th></th><th>我們的規則</th><th>換成這個規則</th></tr>
     <tr><td>用到的圈數</td><td>${b.n_laps_kept.toLocaleString()}</td><td>${r.n_laps_kept.toLocaleString()}</td></tr>
-    <tr><td>2024 年：各跑 20 圈，軟胎總共多花</td><td>${shCell(b, 2024)}</td><td>${shCell(r, 2024)}</td></tr>
-    <tr><td>2025 年：各跑 20 圈，軟胎總共多花</td><td>${shCell(b, 2025)}</td><td>${shCell(r, 2025)}</td></tr>
+    <tr><td>2024 年：各跑 20 圈，軟胎總共慢</td><td>${shCell(b, 2024)}</td><td>${shCell(r, 2024)}</td></tr>
+    <tr><td>2025 年：各跑 20 圈，軟胎總共慢</td><td>${shCell(b, 2025)}</td><td>${shCell(r, 2025)}</td></tr>
     <tr><td>提前進站成功率</td><td>${pct(b.undercut_rate, 1)}（${b.n_undercut} 次）</td><td>${pct(r.undercut_rate, 1)}（${r.n_undercut} 次）</td></tr>`;
   const still = [2024, 2025].every(y => r[`soft_hard_${y}_ci_low`] <= 0 && r[`soft_hard_${y}_ci_high`] >= 0);
   $("sensNote").innerHTML = still ? "這個規則下，軟胎和硬胎還是分不出來，結論不變。" : "<b>這個規則下，軟胎掉得比硬胎快變得分得出來。</b>所以我們只說「方向是軟胎較快，大小不確定」。";
@@ -518,7 +518,7 @@ function drawRace() {
     : `<tr><td class="no">${e.rain_race ? "雨戰整場不算，沒有衰退資料。" : "這站沒有足夠的資料。"}</td></tr>`;
   const S = by.SOFT, H = by.HARD;
   $("exDegNote").innerHTML = S && H && S.slope_s_per_lap != null && H.slope_s_per_lap != null
-    ? `這站軟胎每圈比硬胎多掉 ${fmt(S.slope_s_per_lap - H.slope_s_per_lap, 3)} 秒，各跑 20 圈約多花 <b>${fmt(LAPSUM * (S.slope_s_per_lap - H.slope_s_per_lap))} 秒</b>。單一站只能參考；這裡沒扣燃油，數字偏低、甚至會是負的。`
+    ? `這站軟胎每圈比硬胎多掉 ${fmt(S.slope_s_per_lap - H.slope_s_per_lap, 3)} 秒，各跑 20 圈約慢 <b>${fmt(LAPSUM * (S.slope_s_per_lap - H.slope_s_per_lap))} 秒</b>。單一站只能參考；這裡沒扣燃油，數字偏低、甚至會是負的。`
     : dg.length ? "這站沒有同時用軟胎和硬胎，不能算軟胎比硬胎多掉多少。這裡沒扣燃油，數字偏低、甚至會是負的。" : "";
   $("exUc").innerHTML = uc.length ? `<tr><th>後車 → 前車</th><th>後車進站</th><th>前車進站</th><th>進站前差</th><th>前車出站後</th><th>結果</th></tr>` + uc.sort((a, b) => a.attacker_pit_lap - b.attacker_pit_lap).map(x =>
       `<tr><td>${x.attacker} → ${x.defender}</td><td>第 ${x.attacker_pit_lap} 圈</td><td>第 ${x.defender_pit_lap} 圈</td><td class="n">${fmt(x.gap_before_s, 2)} 秒</td><td class="n">${x.gap_after_s < 0 ? `已在前面 ${fmt(-x.gap_after_s, 2)} 秒` : `落後 ${fmt(x.gap_after_s, 2)} 秒`}</td><td class="${x.success ? "ok" : "no"}">${x.success ? "成功" : "失敗"}</td></tr>`).join("")
